@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidade de Destilação e Refino</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* CSS INLINE */
+        :root {
+            --primary-orange: #ff6600;
+            --secondary-orange: #e85c00;
+            --dark-bg: #1f2937;
+            --sidebar-bg: #111827;
+            --card-bg: #374151;
+            --text-color: #f3f4f6;
+            --link-hover: #4b5563;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Layout Principal */
+        .main-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar (Barra de Navegação) */
+        .sidebar {
+            width: 250px;
+            background-color: var(--sidebar-bg);
+            padding: 0;
+            position: fixed;
+            height: 100%;
+            overflow-y: auto;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            background-color: var(--primary-orange);
+            color: white;
+            padding: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .sidebar-nav {
+            padding: 10px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: background-color 0.3s;
+            border-left: 5px solid transparent;
+            font-size: 0.95em;
+        }
+
+        .nav-item i {
+            margin-right: 8px;
+        }
+
+        .nav-item:hover:not(.header-item) {
+            background-color: var(--link-hover);
+        }
+
+        .nav-item.active {
+            background-color: var(--dark-bg);
+            border-left-color: var(--primary-orange);
+            font-weight: bold;
+        }
+        
+        /* Sub-tópicos na navegação */
+        .header-item {
+            font-weight: bold;
+            color: var(--primary-orange);
+            padding-top: 20px;
+            pointer-events: none;
+        }
+        
+        .sub-item {
+            padding-left: 35px;
+            font-weight: normal;
+        }
+
+        /* Área de Conteúdo Principal */
+        .content-area {
+            margin-left: 250px;
+            padding: 30px;
+            flex-grow: 1;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Títulos e Separadores */
+        .content-area h1 {
+            color: var(--primary-orange);
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .content-area h2 {
+            color: var(--primary-orange);
+            font-size: 1.5em;
+            margin: 20px 0 15px;
+        }
+
+        .content-area h3 {
+            color: var(--text-color);
+            font-size: 1.2em;
+            margin: 15px 0 10px;
+        }
+
+        .separator {
+            border: none;
+            height: 3px;
+            margin: 20px 0;
+        }
+
+        .separator.orange {
+            background-color: var(--secondary-orange);
+        }
+
+        /* Cards na Home */
+        .card-grid {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            flex: 1;
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 5px solid var(--primary-orange);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-icon {
+            font-size: 2em;
+            color: var(--primary-orange);
+            margin-bottom: 10px;
+        }
+
+        /* Layout de Conteúdo Teórico */
+        .topic-content {
+            display: flex;
+            gap: 30px;
+        }
+
+        .theory-text {
+            flex: 2;
+        }
+        
+        .theory-text p {
+            margin-bottom: 15px;
+        }
+
+        .simulator-image {
+            flex: 1;
+            background-color: var(--card-bg);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            position: sticky;
+            top: 20px;
+            align-self: flex-start;
+            max-height: 90vh;
+            overflow: hidden;
+        }
+
+        .simulator-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Layout de Vídeos */
+        .video-container {
+            width: 100%;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .educational-video {
+            width: 80%;
+            max-width: 800px;
+            height: auto;
+            border: 1px dashed var(--secondary-orange);
+            border-radius: 5px;
+            background-color: #000;
+        }
+
+        .video-caption {
+            margin-top: 10px;
+            color: #aaa;
+            font-style: italic;
+        }
+
+        .theory-text ul {
+            margin-left: 25px;
+            padding-bottom: 15px;
+        }
+
+        /* Estilos do Jogo */
+        .game-setup, .game-area, .game-results {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            margin-top: 20px;
+        }
+
+        .player-info {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        
+        .timer {
+            color: #f44336;
+            font-size: 1.5em;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .option-button {
+            padding: 15px;
+            border: 1px solid var(--primary-orange);
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            text-align: left;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .option-button:hover:not(:disabled) {
+            background-color: var(--link-hover);
+        }
+        .option-button.correct {
+            background-color: #4CAF50; /* Green */
+            color: white;
+        }
+        .option-button.incorrect {
+            background-color: #f44336; /* Red */
+            color: white;
+        }
+
+        .feedback-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            background-color: var(--dark-bg);
+            border-left: 5px solid var(--primary-orange);
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                position: static;
+                height: auto;
+            }
+            .content-area {
+                margin-left: 0;
+            }
+            .topic-content {
+                flex-direction: column;
+            }
+            .simulator-image {
+                position: static;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <aside class="sidebar">
+            <header class="sidebar-header" id="sidebar-header">
+                <i class="fas fa-industry"></i> Destilação de Petróleo
+            </header>
+            <nav class="sidebar-nav" id="sidebar-nav">
+                </nav>
+        </aside>
+
+        <main class="content-area" id="content-area">
+            
+            </main>
+    </div>
+
+    <script>
+        // JAVASCRIPT INLINE - Lógica de Navegação, Conteúdo e Jogo
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const contentArea = document.getElementById('content-area');
+            const sidebarNav = document.getElementById('sidebar-nav');
+            
+            // --- 1. Dados e Estrutura dos Tópicos (Caminhos Corrigidos) ---
+
+            const theoryTopics = {
+                "home": { 
+                    title: "Home", 
+                    icon: "fas fa-home", 
+                    isHeader: true,
+                    isMainHome: true
+                },
+                "1-introducao": { 
+                    title: "1. INTRODUÇÃO", 
+                    icon: "fas fa-bookmark",
+                    content: "De modo geral, todas as unidades de destilação de petróleo possuem os seguintes equipamentos: torres de fracionamento, torres de retificação, dessalgadoras, fornos, trocadores de calor, vasos de acúmulo dos produtos de topo, bombas, tubulações, instrumentos de medição e controle e, em alguns casos, compressores. O petróleo bruto contém contaminantes e sais, não podendo ser levado diretamente à torre atmosférica sem um tratamento prévio, e um aquecimento prévio. Para isso, veremos em tópicos posteriores o tratamento adequado ao longo de todo esse processo, começando pelas dessalgadoras para retirada de sais, seguindo para torre de pré-fracionamento, torre desbutanizadora, torre atmosférica e torre à vácuo.",
+                    video: "videos/introducao.mp4",
+                    figure: null,
+                    isHeader: true
+                },
+                "teoria-header": {
+                    title: "TEORIA COMPLETA",
+                    icon: "fas fa-book-open",
+                    isHeader: true,
+                    isDivider: true
+                },
+                "2-dessalgadora": { 
+                    title: "2. DESSALGADORA", 
+                    icon: "fas fa-tint",
+                    content: "O processo de dessalgação do petróleo em refinarias tem como objetivo primordial a remoção de impurezas, como <strong>sais, água e sólidos em suspensão</strong> (sedimentos), visto que esses contaminantes inorgânicos causam sérios danos à unidade de destilação. Essa remoção é feita por um <strong>campo elétrico</strong> de alta intensidade (da ordem de 2 kV/cm) que promove o enfraquecimento da película de agentes emulsificantes (como <strong>asfaltenos</strong> e resinas) e facilita a separação das fases: petróleo dessalgado e salmoura. É crucial a injeção de <strong>água de diluição</strong> (proveniente da <strong>URAA</strong>) e o controle rigoroso da <strong>temperatura</strong> (faixa recomendada entre 120 e 150°C) para evitar o <strong>aterramento dos eletrodos</strong> por condutividade excessiva. O <strong>duplo estágio de dessalgação</strong> é comum para maior redução de sal.",
+                    video: "videos/Dessalgadora.mp4",
+                    figure: "Fluxograma do Processo de Dessalgação",
+                    figureSrc: "figuras/figura1.png" // CAMINHO CORRIGIDO
+                },
+                "3-prefracionamento": { 
+                    title: "3. PRÉ-FRACIONAMENTO", 
+                    icon: "fas fa-cubes",
+                    content: "É um equipamento opcional que realiza um <strong>fracionamento inicial</strong>. O produto de topo é constituído por gases leves, GLP e <strong>nafta leve instabilizada</strong> (que é bombeada para a desbutanizadora). O produto de fundo (<strong>petróleo pré-fracionado</strong>) é enviado à Torre Atmosférica após o forno. A carga térmica é fornecida por um <strong>forno refervedor</strong> ou <strong>injeção de vapor d'água</strong> no fundo. O <strong>refluxo de topo</strong> é usado para acertar o <strong>Ponto Final de Ebulição (PFE)</strong> da nafta leve. O controle de <strong>pH da água condensada</strong> no topo é crucial para prevenir corrosão. A temperatura máxima na saída do forno é <strong>380°C</strong>, para evitar <strong>craqueamento</strong> e <strong>coque</strong>.",
+                    video: "videos/prefracionamento.mp4",
+                    figure: null 
+                },
+                "4-desbutanizadora": { 
+                    title: "4. DESBUTANIZADORA", 
+                    icon: "fas fa-gas-pump",
+                    content: "Esta coluna é crucial para a <strong>estabilização da nafta leve</strong>, removendo os hidrocarbonetos mais leves (butano e propano, que compõem o GLP) que causam problemas de <strong>Pressão de Vapor Reid (PVR)</strong>. A carga é a nafta leve não estabilizada, pré-aquecida por troca térmica com a <strong>nafta estabilizada</strong> (produto de fundo). A energia térmica é fornecida por um <strong>refervedor</strong> que usa <strong>refluxo circulante</strong> da Torre Atmosférica. O produto de fundo é a nafta estabilizada; o produto de topo é o GLP.",
+                    video: null,
+                    figure: null
+                },
+                "5-atmosferica": { 
+                    title: "5. ATMOSFÉRICA", 
+                    icon: "fas fa-burn",
+                    content: "A torre atmosférica é dividida em três seções: <ul><li><strong>Separação Líquido-Vapor (Zona de Flash):</strong> O <strong>'sobrevaporizado'</strong> gera refluxo interno para evitar o <strong>escurecimento do Diesel Pesado (DP)</strong>.</li><li><strong>Esgotamento (Stripping):</strong> A injeção de <strong>vapor d’água</strong> no fundo (seguindo a Lei de Dalton) remove leves do <strong>Resíduo Atmosférico (RAT)</strong>, prevenindo baixo <strong>Ponto de Fulgor</strong>.</li><li><strong>Absorção/Enriquecimento:</strong> Onde são removidos os <strong>cortes laterais</strong> (Nafta Pesada, Querosene, Gasóleo Leve/Pesado). Cada corte é purificado em <strong>colunas de retificação (stripping)</strong>.</li></ul> O <strong>Refluxo Circulante</strong> é usado para recuperação de calor, mas <strong>piora o fracionamento</strong> na região <strong>acima</strong> do seu ponto de retorno.",
+                    video: "videos/torrefracionadora.mp4",
+                    figure: "Fluxograma de Fracionamento Atmosférico",
+                    figureSrc: "figuras/figura2.png" // CAMINHO CORRIGIDO
+                },
+                "9-vacuo": { 
+                    title: "9. DESTILAÇÃO À VÁCUO", 
+                    icon: "fas fa-wind",
+                    content: "O <strong>Resíduo Atmosférico (RAT)</strong> é aquecido até <strong>420°C a 425°C</strong> (limite) e injetado na Torre a Vácuo. O <strong>vácuo</strong> permite a vaporização dos Gasóleos de Vácuo (GOL e GOP) em temperaturas mais baixas. <ul><li><strong>Vapor de Aceleração:</strong> Injetado no forno para evitar <strong>coqueamento</strong> nos tubos.</li><li><strong>Refluxo de GOP:</strong> Usado para <strong>lavar os vapores</strong>.</li><li><strong>RV (Resíduo de Vácuo):</strong> Retorna como <strong>quench</strong> na base para garantir <strong>tempo de residência muito curto</strong> e evitar coque.</li></ul>",
+                    video: "videos/torreavacuo.mp4",
+                    figure: "Fluxograma de Destilação à Vácuo",
+                    figureSrc: "figuras/figura3.png" // CAMINHO CORRIGIDO (Se tiver uma quarta figura, use-a aqui)
+                },
+                "10-variaveis": { 
+                    title: "10. VARIÁVEIS DE PROCESSO", 
+                    icon: "fas fa-sliders-h",
+                    content: "As variáveis são cruciais para o PFE e PIE dos produtos. <ul><li><strong>Torre Atmosférica:</strong> A vazão do <strong>Refluxo de Topo</strong> controla a temperatura de topo. A redução de <strong>Pressão</strong> aumenta o rendimento. O aumento da <strong>Vazão de Retirada Lateral</strong> aumenta o <strong>PFE</strong> desse corte.</li><li><strong>Torre Desbutanizadora:</strong> A <strong>Carga Térmica do Refervedor</strong> aumenta a razão V/L, <strong>reduzindo a PVR</strong> da nafta.</li></ul>",
+                    video: "videos/variaveisprocesso.mp4",
+                    figure: null 
+                },
+                "simulador-content": {
+                    title: "Simulador",
+                    icon: "fas fa-gamepad",
+                    isHeader: true,
+                    isSimulador: true,
+                    content: null
+                }
+            };
+
+            // --- 2. Geração da Sidebar e do Conteúdo ---
+
+            function generateStructure() {
+                let currentContent = '';
+                let navHtml = '';
+                
+                // --- Construção da Navegação e das Seções ---
+                for (const key in theoryTopics) {
+                    const topic = theoryTopics[key];
+                    const contentId = `${key}-content`;
+                    const isHome = topic.isMainHome;
+                    const isSimulador = topic.isSimulador;
+                    
+                    // 1. Geração do Link na Sidebar
+                    if (topic.isDivider) {
+                        navHtml += `<a class="nav-item header-item" style="padding-top:10px;"><i class="${topic.icon}"></i> ${topic.title}</a>`;
+                    } else {
+                        const classNames = `nav-item ${isHome ? 'active' : ''} ${!topic.isHeader && !isSimulador && !isHome ? 'sub-item' : ''}`;
+                        navHtml += `<a href="#${key}" class="${classNames}" data-content-id="${contentId}">
+                                    <i class="${topic.icon}"></i> ${topic.title}
+                                </a>`;
+                    }
+
+                    // 2. Geração das Seções de Conteúdo
+                    if (isHome) {
+                        currentContent += `<section id="home-content" class="content-section active">
+                            <h1>Unidade de Destilação e Refino</h1>
+                            <p>Bem-vindo ao sistema educacional interativo sobre processos de refino e destilação de petróleo. Aqui você encontrará conteúdo teórico completo e um simulador de sala de controle para praticar o gerenciamento de variáveis críticas do processo.</p>
+                            <hr class="separator orange">
+
+                            <div class="video-container">
+                                <video controls src="videos/introducao.mp4" poster="placeholder.png" class="educational-video"></video>
+                                <p class="video-caption"><i class="fab fa-youtube"></i> Vídeo educacional sobre o processo de destilação. Fonte: introducao.mp4</p>
+                            </div>
+                            
+                            <hr class="separator orange">
+
+                            <h2 class="section-title"><i class="fas fa-route"></i> Navegue pelo Sistema</h2>
+                            
+                            <div class="card-grid">
+                                <div class="info-card" data-target="2-dessalgadora-content">
+                                    <div class="card-icon"><i class="fas fa-book-open"></i></div>
+                                    <h3 class="card-title">Teoria</h3>
+                                    <p>Estude todos os conceitos sobre dessalgadoras, torres e variáveis de processo</p>
+                                </div>
+                                <div class="info-card" data-target="simulador-content">
+                                    <div class="card-icon"><i class="fas fa-gamepad"></i></div>
+                                    <h3 class="card-title">Simulador</h3>
+                                    <p>Pratique o controle de temperatura e pressão na sala de controle</p>
+                                </div>
+                            </div>
+                        </section>`;
+                    } else if (isSimulador) {
+                        currentContent += `<section id="simulador-content" class="content-section simulador-section"></section>`;
+                    } else if (topic.content !== null) {
+                        const videoHtml = topic.video ? 
+                            `<div class="video-container">
+                                <video controls src="${topic.video}" poster="placeholder.png" class="educational-video"></video>
+                                <p class="video-caption"><i class="fas fa-video"></i> Vídeo de suporte: ${topic.video}</p>
+                            </div>` : '';
+
+                        const figureHtml = topic.figure ? 
+                            `<div class="simulator-image">
+                                <p><strong>Simulador / Imagem de Referência</strong></p>
+                                <hr>
+                                <img src="${topic.figureSrc}" alt="${topic.figure}">
+                                <p>${topic.figure}</p>
+                            </div>` : '';
+                        
+                        // O conteúdo já está com a formatação Markdown (**) removida e substituída por <strong></strong>
+
+                        const contentHtml = `
+                            <section id="${contentId}" class="content-section">
+                                <h1>${topic.title}</h1>
+                                <hr class="separator orange">
+                                <div class="topic-content">
+                                    <div class="theory-text">
+                                        <p>${topic.content}</p>
+                                        ${videoHtml}
+                                    </div>
+                                    ${figureHtml}
+                                </div>
+                            </section>
+                        `;
+                        currentContent += contentHtml;
+                    }
+                }
+                
+                // Finaliza a injeção no DOM
+                contentArea.innerHTML = currentContent;
+                sidebarNav.innerHTML = navHtml;
+                setupEventListeners();
+                
+                // Força a ativação da Home ao iniciar
+                document.getElementById('home-content').classList.add('active');
+            }
+            
+            // --- 3. Lógica de Navegação e Eventos ---
+
+            function setupEventListeners() {
+                const navItems = document.querySelectorAll('.nav-item');
+                const contentSections = document.querySelectorAll('.content-section');
+                
+                navItems.forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const targetId = e.currentTarget.getAttribute('data-content-id');
+                        
+                        navItems.forEach(nav => nav.classList.remove('active'));
+                        contentSections.forEach(section => section.classList.remove('active'));
+
+                        e.currentTarget.classList.add('active');
+                        document.getElementById(targetId).classList.add('active');
+                        
+                        if (targetId === 'simulador-content') {
+                            renderGameSetup();
+                        }
+                    });
+                });
+
+                document.querySelectorAll('.info-card').forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        const targetId = e.currentTarget.getAttribute('data-target');
+                        document.querySelector(`[data-content-id="${targetId}"]`).click();
+                    });
+                });
+            }
+
+
+            // --- 4. Jogo de Perguntas (Simulador) - Lógica Inalterada ---
+            
+            // Dados do Quiz (20 perguntas como no código anterior)
+            const questions = [
+                { text: "Qual é o objetivo primordial do processo de dessalgação do petróleo em uma refinaria?", options: [{ text: "Remover impurezas como sais, água e sólidos em suspensão para prevenir danos e operação ineficiente na unidade de destilação.", correct: true, justification: "A principal função da dessalgadora é a remoção desses contaminantes inorgânicos (sais, água e sólidos) que limitam o tempo de campanha e causam sérios danos ao equipamento." }, { text: "Estabilizar a nafta leve, removendo os butanos e propanos.", correct: false, justification: "A estabilização da nafta leve é a função da Torre Desbutanizadora, não da Dessalgadora." }, { text: "Reduzir a pressão de vapor do petróleo cru.", correct: false, justification: "A dessalgação foca na remoção de impurezas e não tem como objetivo principal o controle da pressão de vapor do cru." }, { text: "Aumentar a viscosidade do petróleo para facilitar o bombeamento.", correct: false, justification: "O aquecimento prévio visa reduzir a viscosidade." }], difficulty: 'easy', points: 5 },
+                { text: "Na dessalgação, a estabilidade das emulsões de água em óleo é um fator crucial. Qual componente do petróleo é destacado como crucial para determinar essa estabilidade?", options: [{ text: "Asfaltenos", correct: true, justification: "O teor de asfaltenos é citado como crucial, interagindo com resinas para formar agregados que se aderem à interface água-óleo, criando uma estrutura rígida que impede a coalescência." }, { text: "Parafinas", correct: false, justification: "As parafinas são hidrocarbonetos leves a médios, mas não são o principal agente estabilizador de emulsões citado no texto." }, { text: "Nafta Leve", correct: false, justification: "A nafta leve é um produto, não um agente emulsificante primário do petróleo cru." }, { text: "Gás Liquefeito de Petróleo (GLP)", correct: false, justification: "O GLP é composto por hidrocarbonetos muito leves e não tem papel na estabilização da emulsão de água no cru." }], difficulty: 'medium', points: 10 },
+                { text: "A dessalgação requer a injeção de água de diluição. De onde é comumente proveniente essa água, conforme o texto?", options: [{ text: "Da Unidade de Retificação de Águas Ácidas (URAA), após ser preaquecida.", correct: true, justification: "A água de diluição utilizada é normalmente proveniente da URAA, após ser preaquecida com a própria salmoura efluente da dessalgadora." }, { text: "Do mar, devido à sua alta concentração de sais para reverter a emulsão.", correct: false, justification: "A água de diluição deve ser limpa para auxiliar na remoção dos sais, não é água do mar." }, { text: "Da torre de destilação atmosférica, após o condensador de topo.", correct: false, justification: "A água do topo da torre atmosférica é ácida e contaminada, mas não é a fonte primária mencionada para diluição." }, { text: "Do Resíduo de Vácuo (RV), após resfriamento.", correct: false, justification: "O Resíduo de Vácuo é uma corrente de óleo pesado, não uma fonte de água de diluição." }], difficulty: 'medium', points: 10 },
+                { text: "Qual é a temperatura operacional recomendada para a dessalgação, e qual o risco de a temperatura ser excessiva?", options: [{ text: "Entre 120°C e 150°C, com risco de aumentar a condutividade e causar o aterramento dos eletrodos.", correct: true, justification: "Essa é a faixa recomendada; temperaturas excessivas podem aumentar a condutividade da fase aquosa, causando aterramento e falha no campo elétrico." }, { text: "Entre 340°C e 370°C, com risco de craqueamento térmico.", correct: false, justification: "Essa faixa de temperatura é a de entrada no forno atmosférico, e não a faixa de operação da dessalgadora." }, { text: "Entre 60°C e 80°C, com risco de alta viscosidade.", correct: false, justification: "Essa temperatura é muito baixa para diminuir a viscosidade e facilitar a coalescência de forma eficiente." }, { text: "Aproximadamente 200°C, com risco de decomposição de asfaltenos.", correct: false, justification: "Embora a decomposição seja um risco, a preocupação imediata com a eficiência é o aterramento por condutividade excessiva acima do limite recomendado." }], difficulty: 'hard', points: 15 },
+                { text: "Qual produto (ou corrente) da Torre Atmosférica (na segunda bateria) é um dos maiores contribuintes para o aquecimento do petróleo dessalgado (cru) por troca térmica?", options: [{ text: "O gasóleo pesado de vácuo e o resíduo de vácuo.", correct: true, justification: "O gasóleo pesado de vácuo (GOP) e o resíduo de vácuo (RV) são os maiores contribuintes para o aquecimento do petróleo na segunda bateria de trocadores de calor." }, { text: "Nafta Pesada", correct: false, justification: "A Nafta Pesada é um corte leve e não possui uma carga térmica tão alta quanto os produtos mais pesados." }, { text: "Resíduo Atmosférico (RAT)", correct: false, justification: "O RAT é o produto de fundo da Atmosférica, mas o texto especifica Gasóleo Pesado de Vácuo e Resíduo de Vácuo como maiores contribuintes na segunda bateria." }, { text: "Querosene", correct: false, justification: "O Querosene é um produto leve e não é o maior contribuinte de carga térmica para o pré-aquecimento do petróleo cru." }], difficulty: 'easy', points: 5 },
+                { text: "Qual é a principal função da Torre de Pré-Fracionamento quando está presente na unidade de destilação?", options: [{ text: "Realizar um fracionamento inicial para retirar os componentes mais leves e gasosos antes da Torre Atmosférica.", correct: true, justification: "A torre de pré-fracionamento realiza um fracionamento inicial para aliviar a carga no condensador de topo da Torre Atmosférica." }, { text: "Estabilizar a nafta leve, removendo GLP e butano.", correct: false, justification: "Esta é a função da Torre Desbutanizadora." }, { text: "Gerar o Resíduo de Vácuo (RV) para ser enviado ao forno.", correct: false, justification: "O RV é o produto de fundo da Torre a Vácuo." }, { text: "Aumentar a pressão do petróleo pré-aquecido para forçar a vaporização.", correct: false, justification: "A vaporização é promovida pelo calor, e não pelo aumento da pressão." }], difficulty: 'medium', points: 10 },
+                { text: "Qual é o produto de fundo da Torre de Pré-Fracionamento e para onde ele é subsequentemente enviado?", options: [{ text: "Petróleo pré-fracionado, enviado ao Forno Atmosférico e, em seguida, à coluna de destilação atmosférica.", correct: true, justification: "O produto de fundo da pré-fracionadora, chamado de petróleo pré-fracionado, é a carga para a coluna de destilação atmosférica após o aquecimento no forno atmosférico." }, { text: "Nafta Leve, enviada para o vaso de acúmulo de topo.", correct: false, justification: "A Nafta Leve é um produto de topo, e não de fundo." }, { text: "Resíduo Atmosférico (RAT), enviado à Torre a Vácuo.", correct: false, justification: "O RAT é o produto de fundo da Torre Atmosférica." }, { text: "Gás Liquefeito de Petróleo (GLP), enviado ao sistema de recuperação de gases.", correct: false, justification: "O GLP é um produto de topo, juntamente com a nafta leve e gases leves." }], difficulty: 'easy', points: 5 },
+                { text: "Na Torre de Pré-Fracionamento, qual é o objetivo do refluxo de topo (uma parte dos hidrocarbonetos condensados que retorna à torre)?", options: [{ text: "Acertar o Ponto Final de Ebulição (PFE) da nafta leve.", correct: true, justification: "A vazão do refluxo de topo é ajustada por um controlador de temperatura para acertar o PFE da nafta leve." }, { text: "Promover a neutralização da água ácida no vaso de acúmulo.", correct: false, justification: "O refluxo de topo é líquido de hidrocarboneto e não é usado para neutralização." }, { text: "Gerar a corrente de Refluxo Circulante para recuperação de calor.", correct: false, justification: "O refluxo circulante é retirado lateralmente na torre." }, { text: "Fornecer a carga térmica necessária para a vaporização do fundo.", correct: false, justification: "A carga térmica é fornecida por um forno refervedor ou vapor d'água no fundo." }], difficulty: 'medium', points: 10 },
+                { text: "Qual é a temperatura máxima que o petróleo na saída do Forno Atmosférico não deve ultrapassar e por quê?", options: [{ text: "380°C, pois acima desse valor a taxa de craqueamento térmico aumenta, levando à formação de coque e danos.", correct: true, justification: "O limite de 380°C é crucial para prevenir o craqueamento térmico excessivo e a formação de coque nos tubos do forno e na base da torre." }, { text: "340°C, para evitar a decomposição de asfaltenos e resinas.", correct: false, justification: "340°C a 370°C é a faixa de operação normal, não o limite máximo." }, { text: "420°C, pois essa é a temperatura limite da Torre a Vácuo.", correct: false, justification: "420°C a 425°C é o limite da Torre a Vácuo; o limite da Atmosférica é menor." }, { text: "150°C, para garantir que a maior parte do petróleo permaneça líquida.", correct: false, justification: "150°C é a faixa da dessalgadora, não do forno atmosférico." }], difficulty: 'hard', points: 15 },
+                { text: "Qual é o principal objetivo da Torre Desbutanizadora no esquema de refino?", options: [{ text: "Garantir que a nafta leve seja 'estabilizada', removendo os componentes leves (butano e propano) que causariam problemas de pressão de vapor.", correct: true, justification: "A estabilização é a remoção dos componentes muito leves (butano e propano, que compõem o GLP) da nafta leve para controlar sua pressão de vapor." }, { text: "Remover o Resíduo Atmosférico (RAT) para a Torre a Vácuo.", correct: false, justification: "A Torre Desbutanizadora opera com nafta, e não com o RAT." }, { text: "Ajustar o Ponto Final de Ebulição (PFE) da Nafta Pesada.", correct: false, justification: "A Desbutanizadora estabiliza a Nafta Leve." }, { text: "Fracionar os Gasóleos de Vácuo Leve (GOL) e Pesado (GOP).", correct: false, justification: "O fracionamento dos gasóleos de vácuo ocorre na Torre a Vácuo." }], difficulty: 'medium', points: 10 },
+                { text: "Qual componente fornece a energia térmica (fluido quente) para o refervedor da Torre Desbutanizadora?", options: [{ text: "Uma corrente de refluxo circulante da torre de destilação atmosférica.", correct: true, justification: "A energia térmica é geralmente fornecida por um refervedor que utiliza uma corrente de refluxo circulante da torre de destilação atmosférica como fluido quente." }, { text: "O Gasóleo Pesado de Vácuo (GOP).", correct: false, justification: "O GOP é usado para aquecer o petróleo cru (segunda bateria)." }, { text: "O calor gerado na condensação do produto de topo (GLP).", correct: false, justification: "O calor é fornecido por um fluido externo, não pelo GLP condensado." }, { text: "Vapor d'água de alta pressão injetado na base.", correct: false, justification: "O vapor d'água é usado como agente de arraste (stripping), e não como a fonte primária de energia do refervedor." }], difficulty: 'hard', points: 15 },
+                { text: "Qual é o principal objetivo do 'sobrevaporizado' na seção de separação líquido-vapor (zona de flash) da Torre Atmosférica?", options: [{ text: "Constituir o refluxo líquido interno para reter gotículas de líquido arrastadas e condensar vapores pesados escuros.", correct: true, justification: "O sobrevaporizado (excesso de vaporização) se condensa, criando um refluxo interno para evitar o escurecimento do Gasóleo Atmosférico Pesado (DP) e reter gotas arrastadas de Resíduo Atmosférico (RAT)." }, { text: "Garantir que a temperatura de topo seja alta o suficiente para fracionar a Nafta Leve.", correct: false, justification: "O sobrevaporizado afeta a parte inferior da torre, não o topo diretamente." }, { text: "Aumentar a vazão do Resíduo Atmosférico (RAT) para a Torre a Vácuo.", correct: false, justification: "O objetivo é o fracionamento e a qualidade do produto, e não o aumento da vazão do RAT." }, { text: "Resfriar o petróleo cru antes que ele entre no forno atmosférico.", correct: false, justification: "O petróleo cru é pré-aquecido pelos refluxos circulantes e produtos quentes." }], difficulty: 'medium', points: 10 },
+                { text: "O que a presença de componentes leves no Resíduo Atmosférico (RAT) causa que é um grave risco de segurança?", options: [{ text: "Redução do Ponto de Fulgor, aumentando o risco de incêndios e explosões durante o manuseio e transporte.", correct: true, justification: "O baixo ponto de fulgor é o principal risco de segurança associado à presença de componentes leves no RAT, pois indica maior volatilidade e inflamabilidade." }, { text: "Aumento do Ponto Final de Ebulição (PFE), dificultando o bombeamento do resíduo.", correct: false, justification: "A presença de leves causa a redução, e não o aumento, do PFE e do PIE." }, { text: "Aumento da pressão parcial dos hidrocarbonetos na base da torre.", correct: false, justification: "O vapor d'água é injetado justamente para reduzir a pressão parcial." }, { text: "Diminuição do teor de asfaltenos, comprometendo a qualidade como óleo combustível.", correct: false, justification: "Os asfaltenos são pesados e não estão relacionados com a presença de componentes leves no resíduo." }], difficulty: 'hard', points: 15 },
+                { text: "Qual é o princípio físico que governa a remoção dos hidrocarbonetos leves do RAT pela injeção de vapor d'água na Seção de Esgotamento?", options: [{ text: "Lei de Dalton das Pressões Parciais.", correct: true, justification: "A injeção de vapor d'água (inerte) reduz a pressão parcial dos hidrocarbonetos na mistura, permitindo que os leves vaporizem a uma temperatura mais baixa (Lei de Dalton) e sejam arrastados." }, { text: "Lei de Boyle-Mariotte.", correct: false, justification: "Esta lei não explica o fenômeno de vaporização por arraste." }, { text: "Lei de Hess.", correct: false, justification: "A Lei de Hess é um conceito da termoquímica e não se aplica à destilação por arraste." }, { text: "Lei de Raoult.", correct: false, justification: "O princípio de arraste em gases inertes é melhor descrito pela Lei de Dalton." }], difficulty: 'medium', points: 10 },
+                { text: "O que acontece com os vapores de água e hidrocarbonetos mais leves que saem das Colunas de Retificação (Stripping) dos cortes laterais?", options: [{ text: "São devolvidos à Torre Atmosférica, geralmente um prato acima do prato de retirada.", correct: true, justification: "Ao sair da torre retificadora, tanto o vapor d’água quanto os hidrocarbonetos mais leves são devolvidos à torre atmosférica, para que o fracionamento continue." }, { text: "São enviados para a Torre Desbutanizadora para separação final.", correct: false, justification: "O material leve é devolvido à Torre Atmosférica." }, { text: "São condensados e enviados para a Unidade de Retificação de Águas Ácidas (URAA).", correct: false, justification: "Eles são devolvidos à Torre Atmosférica; somente a água condensada do topo é enviada para a URAA." }, { text: "São bombeados para a base da Torre Atmosférica, atuando como vapor de retificação adicional.", correct: false, justification: "São devolvidos à seção de absorção/enriquecimento da torre, e não à base." }], difficulty: 'easy', points: 5 },
+                { text: "Qual é a principal função do Refluxo de Topo (ou Refluxo Externo de Topo) relacionado ao fracionamento?", options: [{ text: "Gerar a corrente de refluxo interno que será responsável pelo fracionamento da torre na seção de absorção.", correct: true, justification: "O refluxo de topo resfria os vapores ascendentes, causando condensação e gerando a corrente líquida que desce (refluxo interno), essencial para o fracionamento." }, { text: "Fornecer carga térmica para o forno refervedor.", correct: false, justification: "O refluxo de topo resfria os vapores." }, { text: "Remover os asfaltenos e resinas da fase gasosa antes da condensação.", correct: false, justification: "Os asfaltenos e resinas permanecem no fundo da torre." }, { text: "Aumentar a pressão parcial do vapor d'água no topo da torre.", correct: false, justification: "O refluxo de topo é líquido condensado e resfria os vapores, não aumenta a pressão parcial do vapor d'água." }], difficulty: 'medium', points: 10 },
+                { text: "Qual é a principal vantagem do Refluxo Circulante em termos de eficiência energética?", options: [{ text: "Ele é retirado como líquido saturado a alta temperatura e resfria o petróleo cru na bateria de preaquecimento.", correct: true, justification: "O refluxo circulante é retirado quente e cede calor ao petróleo cru (economia de energia), sendo resfriado e devolvido à torre." }, { text: "Ele retorna mais quente à torre, dispensando o uso de fornos adicionais.", correct: false, justification: "O refluxo circulante retorna mais frio à torre após ter removido carga térmica." }, { text: "Ele substitui completamente a injeção de vapor d'água nas retificadoras laterais.", correct: false, justification: "O refluxo circulante tem funções distintas e não substitui o vapor d'água nos strippers." }, { text: "Reduz a vazão do Resíduo Atmosférico (RAT).", correct: false, justification: "O refluxo circulante tem impacto no balanço de calor e no diâmetro da torre, mas não diretamente na vazão do RAT." }], difficulty: 'easy', points: 5 },
+                { text: "Qual é a principal desvantagem operacional do Refluxo Circulante na Torre Atmosférica?", options: [{ text: "Aumenta o número de pratos na torre e piora o grau de fracionamento na região acima do seu retorno.", correct: true, justification: "O refluxo circulante aumenta o número de pratos e piora a separação na seção acima de seu retorno porque reduz a vazão do refluxo de topo." }, { text: "Diminui o diâmetro da torre, limitando a capacidade de carga.", correct: false, justification: "A redução do diâmetro é uma vantagem." }, { text: "Piora o grau de fracionamento na região abaixo do prato em que é introduzido.", correct: false, justification: "O fracionamento é restaurado abaixo da região de retorno; a piora ocorre acima." }, { text: "Exige a injeção de vapor de aceleração para evitar o craqueamento térmico.", correct: false, justification: "O vapor de aceleração é usado no forno da Torre a Vácuo." }], difficulty: 'hard', points: 15 },
+                { text: "Em um esquema de destilação atmosférica sem torre de pré-fracionamento, qual dos seguintes produtos é retirado lateralmente e passa pela etapa de retificação (stripping)?", options: [{ text: "Gasóleo Atmosférico Leve.", correct: true, justification: "O Gasóleo Atmosférico Leve é um dos cortes laterais (junto com Nafta Pesada, Querosene e Gasóleo Atmosférico Pesado) que é submetido ao stripping para corrigir o PIE." }, { text: "Gás Combustível.", correct: false, justification: "O Gás Combustível é um produto de topo, na fase gasosa." }, { text: "Resíduo Atmosférico (RAT).", correct: false, justification: "O RAT é o produto de fundo e é esgotado na seção de esgotamento da torre, mas não passa por uma coluna de retificação lateral (stripper)." }, { text: "Nafta Leve e GLP.", correct: false, justification: "A Nafta Leve e o GLP são produtos de topo." }], difficulty: 'medium', points: 10 },
+                { text: "Em um esquema com Torre de Pré-Fracionamento, qual produto líquido principal é retirado do topo da Torre Atmosférica (Top-Up)?", options: [{ text: "Nafta Pesada (Top-Up).", correct: true, justification: "Como a Nafta Leve é removida na Torre de Pré-Fracionamento, o produto líquido principal (além do refluxo) retirado no topo da Torre Atmosférica é a Nafta Pesada." }, { text: "Nafta Leve Instabilizada.", correct: false, justification: "A Nafta Leve Instabilizada é retirada do topo da Torre de Pré-Fracionamento." }, { text: "Resíduo Atmosférico.", correct: false, justification: "O Resíduo Atmosférico é o produto de fundo da Torre Atmosférica." }, { text: "Gasóleo Atmosférico Leve.", correct: false, justification: "O Gasóleo Atmosférico Leve é um corte lateral." }], difficulty: 'medium', points: 10 },
+            ];
+            
+            let gameState = {
+                playerNames: [],
+                scores: [0, 0],
+                currentPlayerIndex: 0,
+                currentQuestionIndex: 0,
+                numPlayers: 0,
+                timer: null,
+                timeLeft: 45,
+            };
+
+            // --- Lógica do Jogo (Funções Globais) ---
+
+            function renderGameSetup() {
+                const simuladorSection = document.getElementById('simulador-content');
+                if (!simuladorSection) return;
+
+                simuladorSection.innerHTML = `
+                    <h1 class="section-title"><i class="fas fa-gamepad"></i> Simulador: Teste de Conhecimento</h1>
+                    <p>Utilize esta seção para testar seus conhecimentos sobre Destilação Fracionada. Prepare-se para um quiz rápido e desafiador com ${questions.length} perguntas!</p>
+                    <hr class="separator orange">
+                    <div class="game-setup">
+                        <h2>Selecione o Número de Jogadores</h2>
+                        <div class="player-input">
+                            <button onclick="window.startGame(1)">1 Jogador</button>
+                            <button onclick="window.startGame(2)">2 Jogadores</button>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            function renderPlayerNamesInput() {
+                const simuladorSection = document.getElementById('simulador-content');
+                simuladorSection.innerHTML = `
+                    <h1 class="section-title"><i class="fas fa-gamepad"></i> Iniciar Jogo</h1>
+                    <div class="game-setup">
+                        <h2>Insira os nomes dos jogadores</h2>
+                        <div class="player-input">
+                            ${gameState.numPlayers === 1 ? `<input type="text" id="player1Name" placeholder="Seu Nome" required>` : 
+                              `<input type="text" id="player1Name" placeholder="Nome do Jogador 1" required>
+                               <input type="text" id="player2Name" placeholder="Nome do Jogador 2" required>`}
+                            <button onclick="window.confirmPlayerNames()">Iniciar Quiz</button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function renderGameArea() {
+                const simuladorSection = document.getElementById('simulador-content');
+                const currentQ = questions[gameState.currentQuestionIndex];
+                
+                simuladorSection.innerHTML = `
+                    <h1 class="section-title"><i class="fas fa-gamepad"></i> Quiz de Destilação</h1>
+                    <hr class="separator orange">
+                    
+                    <div class="player-info">
+                        <span><i class="fas fa-user-circle"></i> Jogador Atual: ${gameState.playerNames[gameState.currentPlayerIndex]}</span>
+                        <span><i class="fas fa-stopwatch"></i> Tempo Restante: <span id="timer-display" class="timer">45</span>s</span>
+                        <span><i class="fas fa-trophy"></i> Pontos: ${gameState.scores[gameState.currentPlayerIndex]}</span>
+                    </div>
+
+                    <div class="game-area">
+                        <p><strong>Pergunta ${gameState.currentQuestionIndex + 1} de ${questions.length}</strong> (Dificuldade: ${currentQ.difficulty.toUpperCase()}, Valor: ${currentQ.points} pontos)</p>
+                        <div class="question-box">
+                            <p><strong>${currentQ.text}</strong></p>
+                        </div>
+                        <div class="options-grid" id="options-grid">
+                            ${currentQ.options.map((option, index) => `
+                                <button class="option-button" data-index="${index}" onclick="window.selectAnswer(this)">${String.fromCharCode(65 + index)}. ${option.text}</button>
+                            `).join('')}
+                        </div>
+                        <div id="feedback-area"></div>
+                    </div>
+                `;
+
+                startTimer();
+            }
+
+            function renderGameResults() {
+                const simuladorSection = document.getElementById('simulador-content');
+                let resultsHtml = `<h1 class="section-title"><i class="fas fa-trophy"></i> Resultados Finais</h1><hr class="separator orange"><div class="game-results">`;
+
+                if (gameState.numPlayers === 1) {
+                    const totalPointsPossible = questions.reduce((sum, q) => sum + q.points, 0);
+                    const score = gameState.scores[0];
+                    const percentage = ((score / totalPointsPossible) * 100).toFixed(1);
+                    resultsHtml += `
+                        <h2>Parabéns, ${gameState.playerNames[0]}!</h2>
+                        <p>Sua pontuação final é: <strong>${score} / ${totalPointsPossible} pontos</strong>.</p>
+                        <p>Aproveitamento: <strong>${percentage}%</strong></p>
+                    `;
+                } else {
+                    const score1 = gameState.scores[0];
+                    const score2 = gameState.scores[1];
+                    const winner = score1 > score2 ? gameState.playerNames[0] : (score2 > score1 ? gameState.playerNames[1] : 'Empate');
+                    
+                    resultsHtml += `
+                        <h2>Fim de Jogo!</h2>
+                        <p><strong>${gameState.playerNames[0]}</strong>: ${score1} pontos</p>
+                        <p><strong>${gameState.playerNames[1]}</strong>: ${score2} pontos</p>
+                        <h3 style="color: ${winner !== 'Empate' ? 'gold' : 'white'};">${winner !== 'Empate' ? `Vencedor: ${winner}!` : 'O jogo terminou em empate!'}</h3>
+                    `;
+                }
+                
+                resultsHtml += `<button onclick="window.renderGameSetup()">Jogar Novamente</button></div>`;
+                simuladorSection.innerHTML = resultsHtml;
+            }
+            
+            function startTimer() {
+                clearInterval(gameState.timer);
+                gameState.timeLeft = 45;
+                const timerDisplay = document.getElementById('timer-display');
+                if (timerDisplay) timerDisplay.textContent = gameState.timeLeft;
+
+                gameState.timer = setInterval(() => {
+                    gameState.timeLeft--;
+                    if (timerDisplay) timerDisplay.textContent = gameState.timeLeft;
+                    
+                    if (gameState.timeLeft <= 0) {
+                        clearInterval(gameState.timer);
+                        processAnswer(null); // Resposta nula se o tempo acabar
+                    }
+                }, 1000);
+            }
+
+            function processAnswer(selectedIndex) {
+                clearInterval(gameState.timer);
+                
+                const currentQ = questions[gameState.currentQuestionIndex];
+                const optionsGrid = document.getElementById('options-grid');
+                const feedbackArea = document.getElementById('feedback-area');
+                let isCorrect = false;
+
+                Array.from(optionsGrid.children).forEach(btn => {
+                    btn.disabled = true;
+                    const index = parseInt(btn.getAttribute('data-index'));
+                    const option = currentQ.options[index];
+                    
+                    if (option.correct) {
+                        btn.classList.add('correct');
+                    }
+                    if (index === selectedIndex) {
+                        btn.classList.add('selected');
+                        if (option.correct) {
+                            isCorrect = true;
+                        } else if (!option.correct) {
+                            btn.classList.add('incorrect');
+                        }
+                    }
+                });
+
+                if (selectedIndex === null) {
+                    feedbackArea.innerHTML = `<div class="feedback-box" style="border-left-color: #ffc107;"><i class="fas fa-exclamation-triangle"></i> Tempo esgotado! Resposta correta: ${currentQ.options.find(o => o.correct).text}.</div>`;
+                } else if (isCorrect) {
+                    const pointsGained = currentQ.points;
+                    gameState.scores[gameState.currentPlayerIndex] += pointsGained;
+                    feedbackArea.innerHTML = `<div class="feedback-box" style="border-left-color: #4CAF50;"><i class="fas fa-check-circle"></i> Resposta Correta! Você ganhou ${pointsGained} pontos.</div>`;
+                } else {
+                     const selectedOption = currentQ.options[selectedIndex];
+                     const correctOption = currentQ.options.find(o => o.correct);
+                    feedbackArea.innerHTML = `
+                        <div class="feedback-box" style="border-left-color: #f44336;"><i class="fas fa-times-circle"></i> Resposta Incorreta.</div>
+                        <div class="feedback-box" style="margin-top: 10px;">
+                            <p><strong>Justificativa da sua resposta:</strong> ${selectedOption.justification}</p>
+                            <p><strong>Justificativa Correta:</strong> ${correctOption.justification}</p>
+                        </div>
+                    `;
+                }
+                
+                setTimeout(nextStep, 5000); 
+            }
+            
+            function nextStep() {
+                gameState.currentQuestionIndex++;
+                
+                if (gameState.currentQuestionIndex < questions.length) {
+                    if (gameState.numPlayers === 2) {
+                        gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % 2;
+                    }
+                    renderGameArea();
+                } else {
+                    renderGameResults();
+                }
+            }
+            
+            // Corrige o escopo das funções globais
+            window.startGame = (num) => {
+                gameState.numPlayers = num;
+                gameState.currentQuestionIndex = 0;
+                gameState.scores = new Array(num).fill(0);
+                gameState.currentPlayerIndex = 0;
+                if (num > 0) {
+                    renderPlayerNamesInput();
+                }
+            };
+            window.confirmPlayerNames = () => {
+                const names = [];
+                let isValid = true;
+                for (let i = 0; i < gameState.numPlayers; i++) {
+                    const nameInput = document.getElementById(`player${i + 1}Name`);
+                    if (nameInput && nameInput.value.trim()) {
+                        names.push(nameInput.value.trim());
+                    } else {
+                        isValid = false;
+                        alert(`Por favor, insira o nome do Jogador ${i + 1}.`);
+                        break;
+                    }
+                }
+                
+                if (isValid) {
+                    gameState.playerNames = names;
+                    renderGameArea();
+                }
+            };
+            window.selectAnswer = (button) => {
+                const selectedIndex = parseInt(button.getAttribute('data-index'));
+                processAnswer(selectedIndex);
+            };
+            window.renderGameSetup = renderGameSetup; 
+
+            // Inicializa a Estrutura e a Home ao carregar
+            generateStructure();
+        });
+    </script>
+</body>
+</html>

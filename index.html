@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Destilação Fracionada do Petróleo</title>
+
+<!-- ============================
+      ESTILO GERAL — TEMA AZUL PETRÓLEO
+     ============================ -->
+<style>
+
+:root{
+  --blue:#0f3d3e;
+  --blue-light:#145557;
+  --blue-soft:#1f6e6f;
+  --white:#ffffff;
+  --gray:#e6e6e6;
+  --text:#0f0f0f;
+  --max-width:1300px;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#f5f7f8;
+  color:var(--text);
+}
+
+/* ======================
+   LAYOUT PRINCIPAL
+   ====================== */
+.container{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  max-width:var(--max-width);
+  margin:0 auto;
+  gap:20px;
+  padding:20px;
+}
+
+/* ======================
+   BARRA LATERAL (SUMÁRIO)
+   ====================== */
+.sidebar{
+  background:var(--white);
+  border-radius:12px;
+  padding:20px;
+  position:sticky;
+  top:10px;
+  height:max-content;
+  box-shadow:0 0 10px rgba(0,0,0,0.08);
+}
+
+.sidebar h2{
+  font-size:20px;
+  margin-bottom:10px;
+  color:var(--blue);
+}
+
+.sidebar a{
+  display:block;
+  text-decoration:none;
+  color:var(--text);
+  margin:6px 0;
+  padding:6px 4px;
+  border-radius:6px;
+  transition:0.2s;
+}
+
+.sidebar a:hover{
+  background:var(--blue);
+  color:white;
+}
+
+.go-to-quiz{
+  display:block;
+  margin-top:15px;
+  padding:10px;
+  text-align:center;
+  border-radius:8px;
+  background:var(--blue-soft);
+  color:white;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+/* ======================
+   ÁREA DE CONTEÚDO
+   ====================== */
+.content{
+  background:var(--white);
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 0 10px rgba(0,0,0,0.06);
+}
+
+.content h1{
+  color:var(--blue);
+  margin-bottom:15px;
+}
+
+.section-title{
+  font-size:26px;
+  color:var(--blue);
+  margin:40px 0 10px;
+}
+
+p, li, ul {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size:12pt;
+  line-height:1.5;
+  text-align: justify;
+  margin-bottom:12px;
+}
+
+
+/* ======================
+   FIGURAS / CLIQUE PARA ZOOM
+   ====================== */
+img.figure{
+  width:100%;
+  max-width:750px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+  display:block;
+  margin:20px auto;
+}
+img.figure:hover{
+  transform:scale(1.02);
+}
+
+/* MODAL PARA ZOOM */
+.modal{
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.9);
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.modal img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:12px;
+}
+
+.modal-close{
+  position:absolute;
+  top:20px;
+  right:20px;
+  font-size:40px;
+  color:white;
+  cursor:pointer;
+}
+
+/* ======================
+      JOGO EM TELA CHEIA
+   ====================== */
+#quizScreen{
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:white;
+  z-index:99999;
+  overflow:auto;
+  padding:30px;
+}
+
+.quiz-title{
+  font-size:30px;
+  font-weight:bold;
+  color:var(--blue);
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.quiz-box{
+  max-width:800px;
+  margin:0 auto;
+}
+
+.question{
+  font-size:22px;
+  margin-bottom:20px;
+}
+
+.options{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.option{
+  padding:12px;
+  border:2px solid var(--blue-light);
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.option:hover{
+  background:var(--blue-light);
+  color:white;
+}
+
+/* TELA FINAL COM ANIMAÇÃO */
+#finalScreen{
+  display:none;
+  text-align:center;
+  margin-top:60px;
+}
+
+.winner{
+  font-size:36px;
+  font-weight:bold;
+  color:var(--blue-soft);
+  animation: winnerAnim 2s ease forwards;
+}
+
+@keyframes winnerAnim{
+  0%{opacity:0; transform:translateY(40px);}
+  100%{opacity:1; transform:translateY(0);}
+}
+
+.confetti{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:999999;
+}
+
+/*NOVO*/
+/* NOVO ESTILO PARA SEPARAR OS TÓPICOS */
+.section-separator {
+  border: none;
+  border-top: 3px solid var(--blue-soft); /* Linha grossa com a cor do tema */
+  margin: 50px 0; /* Espaçamento generoso acima e abaixo */
+  opacity: 0.3; /* Para ser notado, mas não dominante */
+}
+
+/* ======================
+   BLOCO DE AUTORES
+   ====================== */
+.authors-box {
+    background: var(--gray);
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 5px solid var(--blue);
+    margin-bottom: 30px;
+}
+
+.authors-box h2 {
+    font-size: 18px;
+    color: var(--blue-soft);
+    margin-bottom: 10px;
+}
+
+.authors-box p {
+    font-size: 11pt;
+    line-height: 1.4;
+    margin-bottom: 5px; /* Reduz o espaçamento entre as linhas */
+}
+
+.authors-box a {
+    color: var(--blue-light);
+    text-decoration: none;
+}
+
+.authors-box a:hover {
+    text-decoration: underline;
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- ======================
+     MODAL DE IMAGEM
+     ====================== -->
+<div class="modal" id="imgModal">
+  <span class="modal-close" onclick="closeModal()">&times;</span>
+  <img id="modalImg" src="" />
+</div>
+
+<!-- ======================
+     TELA DO JOGO
+     ====================== -->
+<div id="quizScreen">
+
+  <div class="quiz-title">Jogo de Perguntas — Destilação Fracionada</div>
+  <div class="quiz-box">
+
+    <div id="quizContent">
+      <!-- Perguntas entram aqui -->
+    </div>
+
+    <div id="finalScreen">
+      <h2 class="winner" id="winnerText"></h2>
+      <button onclick="restartQuiz()" style="
+        padding:12px 20px;
+        font-size:18px;
+        border:none;
+        border-radius:8px;
+        background:var(--blue-soft);
+        color:white;
+        cursor:pointer;
+        margin-top:20px;
+      ">Jogar novamente</button>
+    </div>
+
+  </div>
+
+  <!-- Confetes -->
+  <div class="confetti" id="confetti"></div>
+
+</div>
+
+<!-- ======================
+     LAYOUT PRINCIPAL
+     ====================== -->
+<div class="container">
+
+  <!-- ======== BARRA LATERAL ======== -->
+  <aside class="sidebar">
+    <h2>Sumário</h2>
+
+    <a href="#intro">1. Introdução</a>
+    <a href="#dessalgadora">2. Dessalgadora</a>
+    <a href="#prefrac">3. Torre de Pré-Fracionamento</a>
+    <a href="#desbut">4. Torre Desbutanizadora</a>
+    <a href="#atm">5. Torre Atmosférica</a>
+    <a href="#atmsem">6. Atmosférica sem Pré-Fracionamento</a>
+    <a href="#atmcom">7. Atmosférica com Pré-Fracionamento</a>
+    <a href="#pratos">8. Pratos e Bocais</a>
+    <a href="#vazio">9. Torre de Vácuo</a>
+    <a href="#variaveis">10. Variáveis</a>
+    <a href="#referencias">11. Referências</a>
+
+    <a href="#" class="go-to-quiz" onclick="openQuiz()">🎮 Jogar</a>
+  </aside>
+
+  <!-- ======== CONTEÚDO ======== -->
+<main class="content">
+
+    <h1>Destilação Fracionada do Petróleo</h1>
+
+    <div class="authors-box">
+        <h2>Autores</h2>
+        
+        <p>
+            <strong>Diogo Andrade Funato</strong>
+            <br>
+            E-mail: <a href="mailto:dafunato.egq@uesc.br">dafunato.egq@uesc.br</a>
+        </p>
+        
+        <p>
+            <strong>Iago Lopes Andrade</strong>
+            <br>
+            E-mail: <a href="mailto:ilandrade.egq@uesc.br">ilandrade.egq@uesc.br</a>
+        </p>
+    </div>
+    <section id="intro">
+  <h2 class="section-title">1. Introdução</h2>
+
+  <video controls style="max-width:700px; width:100%; border-radius:12px; margin:15px 0;">
+    <source src="videos/introducao.mp4" type="video/mp4">
+    Seu navegador não suporta a tag de vídeo.
+  </video>
+
+  <p>
+    De modo geral, todas as unidades de destilação de petróleo possuem os seguintes equipamentos:
+    <strong>torres de fracionamento</strong>, <strong>torres de retificação</strong>, <strong>dessalgadoras</strong>, <strong>fornos</strong>, <strong>trocadores de calor</strong>, vasos de acúmulo dos produtos de topo, bombas, tubulações, instrumentos de medição e controle e, em alguns casos, compressores [1].
+  </p>
+
+  <p>
+    O petróleo bruto contém contaminantes e sais, não podendo ser levado diretamente à torre atmosférica sem um tratamento prévio e um aquecimento prévio.
+    Para isso, veremos em tópicos posteriores o tratamento adequado ao longo de todo esse processo, começando pelas <strong>dessalgadoras</strong> para retirada de sais, seguindo para <strong>torre de pré-fracionamento</strong>, <strong>torre desbutanizadora</strong>, <strong>torre atmosférica</strong> e <strong>torre a vácuo</strong>.
+  </p>
+</section>
+
+<hr class="section-separator">
+
+<section id="dessalgadora">
+    <h2 class="section-title">2. Dessalgadora</h2>
+
+    <video controls style="max-width:700px; width:100%; border-radius:12px; margin:15px 0;">
+      <source src="videos/Dessalgadora.mp4" type="video/mp4">
+      Seu navegador não suporta a tag de vídeo.
+    </video>
+
+    <p>
+      O processo de dessalgação do petróleo em refinarias tem como objetivo primordial a remoção de impurezas, como sais, água e sólidos em suspensão (sedimentos), visto que esses contaminantes inorgânicos causam sérios danos à unidade de destilação, limitando o tempo de campanha e provocando a operação ineficiente da unidade. Essa remoção se torna necessária porque a água que chega à refinaria junto com o petróleo está na forma de uma emulsão, ou seja, está dispersa em forma de gotículas finamente divididas e envolvidas por uma película de compostos presentes no próprio petróleo que atuam como agentes emulsificantes, os quais oferecem grande resistência à coalescência. Para desestabilizar essa mistura, a dessalgação consiste na aplicação de um campo elétrico de alta intensidade, da ordem de 2 kV/cm, que promove o enfraquecimento da película de agentes emulsificantes e facilita a separação das duas fases: petróleo dessalgado e salmoura [1, 2].
+    </p>
+
+    <p>
+      Para se conseguir a dessalgação com eficiência, é necessária, além da temperatura adequada e do campo elétrico, a injeção de água de diluição (aquecida) antes da introdução do petróleo no dessalgador, sendo comum injetar cerca de um terço da vazão de água necessária nos primeiros trocadores de calor de cada ramal da primeira bateria de preaquecimento e o restante antes da válvula misturadora existente na entrada do dessalgador. É importante notar que a água de diluição utilizada é normalmente proveniente da Unidade de Retificação de Águas Ácidas (URAA), após ser preaquecida com a própria salmoura efluente da dessalgadora. Em casos especiais, principalmente quando resíduos oleosos da refinaria (slop) são reprocessados com o petróleo, um agente desemulsificante pode ser injetado na linha de sucção da bomba de óleo cru e/ou antes da válvula misturadora, para melhorar o desempenho da dessalgadora [1, 2].
+    </p>
+
+    <p>
+      A intensidade da mistura da água de diluição com o óleo cru é controlada pela perda de carga na válvula misturadora, que é uma variável operacional importante no desempenho do equipamento. No entanto, instabilidades no processo, causadas pela composição do petróleo, defeitos no equipamento, ou ajustes inadequados dessa perda de carga, podem levar ao espessamento da faixa de emulsão, diminuindo o tempo de residência e o espaço para separação de fases, o que reduz a eficiência do processo. Isso ocorre porque uma emulsão é uma mistura termodinamicamente instável de dois líquidos imiscíveis, necessitando de contato entre os líquidos, da presença de um agente emulsificante – como asfaltenos, resinas, fenóis e compostos oxigenados de enxofre – e de energia de mistura (agitação) [1, 2].
+    </p>
+    
+    <p>
+      A estabilidade dessas emulsões, um fator que controla a eficiência do tratamento eletrostático, é determinada pela composição do petróleo, sendo o teor de asfaltenos crucial. No meio apolar, as resinas interagem com os centros polares dos asfaltenos, formando agregados que se aderem à interface água-óleo, criando uma estrutura rígida que impede a coalescência das gotículas de água. A estabilização é atingida pela conjugação dos mecanismos de estabilização estérica (barreira física) e por partículas (sólidos ou agregados de asfaltenos/resinas na interface), além de mecanismos como o efeito de Gibbs - Marangoni e a estabilização por multicamadas [1, 2].
+    </p>
+
+    <p>
+      Diversos parâmetros operacionais influenciam a eficiência da dessalgação, tais como:
+    </p>
+    <ul style="margin-left:20px; line-height:1.6;">
+        <li>A qualidade do cru (óleos mais pesados e viscosos dificultam a separação);</li>
+        <li>A injeção de água de diluição (cujo excesso pode causar o aterramento dos eletrodos);</li>
+        <li>A influência do pH da água (pH muito básico pode estabilizar a emulsão, enquanto pH muito baixo pode causar corrosão);</li>
+        <li>O tamanho das gotículas (menor diâmetro resulta em emulsões mais estáveis);</li>
+        <li>A idade da emulsão (emulsões mais velhas são mais estáveis);</li>
+        <li>E, especialmente, a temperatura (faixa recomendada entre 120 e 150°C), que deve ser alta o suficiente para diminuir a viscosidade e facilitar a coalescência, mas não excessiva a ponto de aumentar a condutividade e causar o aterramento.</li>
+    </ul>
+
+    <p>
+      Para se conseguir uma maior redução do teor de sal no petróleo, é comum utilizar o duplo estágio de dessalgação, o que permite reduzir o teor de sal do cru de valores tão altos quanto 570 mg/L para valores menores do que 3 mg/L, dependendo da qualidade do petróleo em termos de °API e da presença de agentes emulsificantes. Após o dessalgador, o petróleo limpo que deixa a unidade trocará calor com correntes de produtos e refluxos circulantes que apresentem uma carga térmica disponível maior do que as correntes quentes da primeira bateria, constituindo a segunda bateria de trocadores de calor. O gasóleo pesado de vácuo (GOP) e o resíduo de vácuo (RV) são os maiores contribuintes para o aquecimento do petróleo nessa segunda bateria. Por fim, o petróleo dessalgado e aquecido segue então para a torre de pré-fracionamento ou para o forno que antecede a torre de pré-fracionamento ou a torre atmosférica, conforme o esquema da unidade.
+    </p>
+
+    <p>
+      Na Figura 1 podemos ver o fluxograma do processo de dessalgação. O processo é iniciado com o petróleo sendo bombeado do Tanque de Petróleo e passando pela bateria de pré-aquecimento através de uma série de trocadores de calor (como NP, Q, DL, DP, QCIRC, GOP, RV, GOP, GOP). A água de processo (água de diluição) é injetada ao longo da linha. O fluxo segue para o primeiro estágio de dessalgação, onde há uma válvula misturadora (representada por uma restrição) para dispersar a água. No vaso dessalgador, o campo elétrico separa a água salgada (salmoura) do petróleo, sendo que a salmoura é removida da base e parte pode ser recirculada (QCIRC) ou destinada ao descarte. O petróleo parcialmente dessalgado segue para o segundo estágio de dessalgação, também precedido por injeção de água e uma válvula misturadora, onde um campo elétrico finaliza a separação da salmoura (DLcirc). O Petróleo Pré-aquecido (dessalgado) sai do topo do segundo vaso, passa pelos trocadores de calor adicionais (GOP, RV) da segunda bateria e é encaminhado para as unidades de destilação.
+    </p>
+
+    <div class="figure-container">
+        <p style="text-align:center; font-weight:bold; margin-bottom: 5px;">Figura 1 – Bateria de preaquecimento e dessalgadora.</p>
+        
+        <img class="figure" src="figuras/figura1.png" 
+             onclick="openModal('figuras/figura1.png')" 
+             alt="Fluxograma da Bateria de preaquecimento e dessalgadora de petróleo." />
+        
+        <p style="text-align:center; font-size: 11pt; margin-top: -10px;">
+          Fonte: (BRASIL; ARAÚJO; SOUSA, 2014).
+        </p>
+        <ul style="margin-left:20px; font-size:11pt; line-height:1.4;">
+            <li><strong>NP:</strong> Nafta Pesada</li>
+            <li><strong>Q:</strong> Querosene</li>
+            <li><strong>DL:</strong> Diesel Leve</li>
+            <li><strong>DP:</strong> Diesel Pesado</li>
+            <li><strong>QCIRC:</strong> Querosene de Circulação</li>
+            <li><strong>GOP:</strong> Gasóleo Pesado</li>
+            <li><strong>RV:</strong> Resíduo de Vácuo</li>
+            <li><strong>DLcirc:</strong> Diesel Leve de Circulação</li>
+        </ul>
+    </div>
+</section>
+
+<hr class="section-separator">
+
+<section id="prefrac">
+    <h2 class="section-title">3. Torre de Pré-Fracionamento</h2>
+
+    <video controls style="max-width:700px; width:100%; border-radius:12px; margin:15px 0;">
+      <source src="videos/prefracionamento.mp4" type="video/mp4">
+      Seu navegador não suporta a tag de vídeo.
+    </video>
+    
+    <p>
+      A torre de pré-fracionamento é um equipamento que, quando presente na unidade, recebe o petróleo pré-aquecido e parcialmente vaporizado para realizar um fracionamento inicial. O petróleo é encaminhado a essa torre, e o produto obtido no topo é constituído por gases leves, gás liquefeito de petróleo (GLP) e nafta leve. Por outro lado, os cortes mais pesados, chamados de petróleo pré-fracionado, constituem o produto de fundo da torre e serão posteriormente enviados à coluna de destilação atmosférica [1, 3].
+    </p>
+
+    <p>
+      A carga térmica necessária ao processo para permitir a vaporização do restante da nafta leve é fornecida por um forno refervedor a uma parte do produto de fundo da torre. Esse fluxo, após ser aquecido e parcialmente vaporizado, retorna à torre logo abaixo do último prato. Algumas torres possuem a facilidade de injeção de vapor d'água de retificação no fundo, a fim de melhorar o fracionamento entre a nafta leve e a nafta pesada. Nesses casos, o uso do forno refervedor pode ser dispensado, passando este a ser mais um forno de carga da torre atmosférica [1, 3].
+    </p>
+
+    <p>
+      Ao deixarem o topo da torre pré-fracionadora, os vapores de hidrocarbonetos e de água recebem injeção de inibidor de corrosão e de agentes neutralizantes (soluções de aminas ou de amônia). Em seguida, eles são parcialmente condensados nos condensadores de topo. Após a condensação, a mistura de "água–hidrocarbonetos condensados–gás" é enviada ao vaso de acúmulo (ou vaso de topo), onde ocorre a separação das três fases. A água condensada, em menor quantidade que os hidrocarbonetos, acumula-se na "bota" do vaso e é removida por uma bomba para a unidade de retificação de águas ácidas. O acompanhamento do pH dessa água é crucial para ajustar a injeção de neutralizantes no topo da torre, prevenindo problemas de corrosão [1, 3].
+    </p>
+
+    <p>
+      Uma parte dos hidrocarbonetos condensados (nafta leve) é bombeada de volta à torre pré-fracionadora, com sua vazão ajustada por um controlador de temperatura. Isso constitui o refluxo de topo, cujo objetivo é acertar o Ponto Final de Ebulição (PFE) da nafta leve. A outra parte constitui a nafta leve instabilizada, que é bombeada para a torre desbutanizadora, sob controle de nível do vaso de topo. O gás efluente do tambor de topo é normalmente enviado, sob controle de pressão, para um sistema de recuperação de gases, usualmente o sistema de topo da fracionadora da UFCC [1, 3].
+    </p>
+
+    <p>
+      É importante notar que, quando a instalação dessa torre não é justificada economicamente, pode-se projetar um vaso de separação dos hidrocarbonetos mais leves em um ponto da bateria a montante da dessalgadora. Esses hidrocarbonetos são enviados diretamente à torre atmosférica, e o restante do petróleo segue o caminho normal até o forno de carga da torre atmosférica. Essa configuração alternativa tem a vantagem de reduzir a carga térmica do forno, sem reduzir a vazão de carga da unidade. Por outro lado, quando a refinaria não possui a unidade de pré-fracionamento, o petróleo, após ser pré-aquecido na rede de trocadores de calor, é encaminhado aos fornos de carga da torre atmosférica, onde é aquecido a temperaturas em torno de 340°C a 370°C. A temperatura máxima do petróleo na saída do forno é crítica, pois não deve ultrapassar 380°C; acima desse valor, a taxa de craqueamento térmico aumenta, levando à formação de coque e causando danos ao equipamento e à unidade [1, 3].
+    </p>
+
+</section>
+
+<hr class="section-separator">
+
+<section id="desbut">
+    <h2 class="section-title">4. Torre Desbutanizadora</h2>
+
+    <p>
+      A Torre Desbutanizadora é uma coluna de fracionamento crucial na refinaria que atua na estabilização da nafta leve, removendo os hidrocarbonetos mais leves [1].
+    </p>
+
+    <p>
+      A carga admitida nessa torre é a nafta leve não estabilizada, que pode vir do vaso de topo da torre de pré-fracionamento ou, na ausência desta, diretamente do vaso de topo da torre atmosférica. Antes de ser admitida, essa carga é pré-aquecida por meio de troca térmica com o produto de fundo da própria torre, ou seja, a nafta leve já estabilizada [1].
+    </p>
+
+    <p>
+      A energia térmica necessária para a separação é geralmente fornecida por um refervedor, que utiliza uma corrente de refluxo circulante da torre de destilação atmosférica como fluido quente. O processo de destilação separa os componentes:
+    </p>
+
+    <ol style="margin-left:20px; line-height:1.6;">
+        <li>Produto de Fundo: A nafta leve estabilizada é removida pelo fundo da torre. Após aquecer a carga de alimentação, ela é resfriada e enviada para armazenamento.</li>
+        <li>Produto de Topo: Os vapores de GLP (Gás Liquefeito de Petróleo) deixam a torre pelo topo e são condensados antes de serem enviados para o vaso de topo (acumulador). Uma parte desses hidrocarbonetos condensados é bombeada de volta à torre para atuar como refluxo de topo, enquanto a outra parte constitui o GLP produto, que é enviado para tratamento ou diretamente para as esferas de armazenamento.</li>
+    </ol>
+    
+    <p>
+      Caso haja acúmulo de água condensada na "bota" do vaso de topo, ela é removida por diferença de pressão e enviada para a Unidade de Retificação de Águas Ácidas (URAA) [1].
+    </p>
+
+    <p>
+      O objetivo final desta torre é garantir que a nafta leve seja "estabilizada", ou seja, que não contenha os componentes muito leves (como butano e propano, que compõem o GLP) que poderiam causar problemas de pressão de vapor na etapa de armazenamento e transporte [1].
+    </p>
+
+</section>
+
+<hr class="section-separator">
+
+<section id="atm">
+    <h2 class="section-title">5. Torre de Destilação Atmosférica</h2>
+
+    <video controls style="max-width:700px; width:100%; border-radius:12px; margin:15px 0;">
+      <source src="videos/torrefracionadora.mp4" type="video/mp4">
+      Seu navegador não suporta a tag de vídeo.
+    </video>
+
+    <p>
+      A torre de destilação atmosférica pode conter de 30 a 50 pratos, e é dividida em três seções: de separação líquido-vapor, de absorção/enriquecimento e de esgotamento.
+    </p>
+
+    <h3 class="section-title" style="font-size: 22px; margin-top: 25px;">5.1 Seção de separação líquido-vapor</h3>
+
+    <p>
+      Quando a unidade não tem pré-fracionadora, o petróleo, depois de preaquecido nas baterias e no(s) forno(s) de carga, se vaporiza parcialmente (30 % a 60 % em volume), formando uma mistura líquido-vapor que chega, através de um bocal de distribuição, à zona de separação líquido-vapor, conhecida como “zona de flash”. O objetivo do bocal distribuidor é permitir a separação mecânica entre as duas fases, minimizando o arraste de gotículas de líquido de cor escura (RAT) pelos vapores [1].
+    </p>
+
+    <p>
+      A fase líquida é rica nos compostos mais pesados do petróleo, porém conterá também, em menor quantidade, compostos mais leves, principalmente os componentes da faixa de destilação dos gasóleos atmosféricos. Analogamente, os vapores serão constituídos dos gasóleos atmosféricos e dos produtos mais leves que eles, porém também conterão componentes da faixa de destilação do RAT. Isso ocorre porque a mistura que sai do forno e entra na seção de separação líquido-vapor está em equilíbrio líquido-vapor, e, nessa condição, todos os componentes se distribuem nas duas fases, embora em teores diferentes. Além disso, devido às velocidades altas, parte do líquido é arrastada pelos vapores [1].
+    </p>
+
+    <p>
+      A fração vaporizada do petróleo que entra na torre é função: da carga térmica do(s) forno(s), da pressão da torre e da temperatura máxima permitida, de forma a evitar o craqueamento. Procura-se sempre vaporizar um pouco mais (cerca de 3 % a 5 % em volume) do que o necessário para a obtenção dos produtos destilados (laterais e de topo). Esse excesso chama-se “sobrevaporizado” e irá se constituir no refluxo líquido dos pratos situados entre a panela de retirada do último corte destilado (gasóleo atmosférico pesado – DP) e a seção de separação líquidovapor. A inexistência do sobrevaporizado acarretará no escurecimento do DP, pois não haverá refluxo interno para reter as gotículas de líquido arrastadas e para condensar os vapores de hidrocarbonetos pesados escuros, oriundos da carga. Em operação, é importante que se mantenha a vazão de sobrevaporizado em um valor mínimo compatível com a cor do diesel, uma vez que qualquer excesso resulta em mais gasto de combustível no forno atmosférico [1].
+    </p>
+
+    <h3 class="section-title" style="font-size: 22px;">5.2 Seção de esgotamento</h3>
+
+    <p>
+      A seção de esgotamento possui normalmente quatro bandejas ou algum tipo de recheio e tem por finalidade remover os compostos leves (pertencentes ao diesel pesado) do resíduo atmosférico (RAT). Para conseguir isto, o vapor d’água é injetado no fundo da torre, para diminuir a pressão parcial dos vapores de hidrocarbonetos, promovendo a vaporização dos componentes mais leves presentes no líquido, que desce da seção de separação líquido-vapor, que são aqueles que conferem baixo ponto inicial de ebulição (PIE) e baixo ponto de fulgor ao RAT. O produto de fundo da seção de esgotamento (RAT) é bombeado para o(s) forno(s) de carga da torre a vácuo [1].
+    </p>
+
+    <p>
+      Na seção de esgotamento de uma torre de destilação de petróleo, a injeção de vapor d'água é fundamental para remover os hidrocarbonetos mais leves do resíduo. Este processo é governado pela Lei de Dalton das Pressões Parciais. Ao introduzir o vapor, a pressão parcial dos hidrocarbonetos na mistura é reduzida. Como a temperatura de ebulição de um componente depende de sua pressão parcial, essa redução permite que os compostos leves vaporizem a uma temperatura mais baixa do que o normal, sendo efetivamente "arrastados" pelo vapor para fora da corrente de resíduo e para cima na torre.
+    </p>
+
+    <p>
+      A presença de componentes leves no resíduo atmosférico é problemática porque reduz tanto o ponto inicial de ebulição quanto o ponto de fulgor. Um ponto de fulgor mais baixo representa um grave risco de segurança, aumentando significativamente as chances de incêndios e explosões durante o manuseio, armazenamento e transporte do produto. Já um ponto de ebulição inicial menor prejudica as operações de refino subsequentes, pois ao alimentar unidades a vácuo, esses leves vaporizam bruscamente, podendo sobrecarregar os sistemas e comprometer a qualidade dos produtos mais pesados, como asfaltos e óleos lubrificantes.
+    </p>
+
+    <h3 class="section-title" style="font-size: 22px;">5.3 Seção de absorção ou enriquecimento</h3>
+
+    <p>
+      A seção de absorção é a parte maior da torre, pois nela são removidos os destilados acumulados nas panelas de retiradas laterais. Os produtos laterais, quando saem da torre atmosférica, carregam frações mais leves que foram absorvidas do vapor ascendente ao passar pelo prato de retirada, em função do equilíbrio líquido-vapor que ocorre nos pratos. Por esse motivo, o ponto de fulgor e o PIE desses produtos são corrigidos nas torres laterais, que contêm, em geral, de quatro a seis bandejas cada uma. Esse ajuste é feito pela redução da pressão parcial dos hidrocarbonetos promovida pela injeção de vapor d’água no fundo dessas torres, ou, em casos especiais, com o uso de um refervedor (retificadora térmica). Ao sair da torre retificadora, tanto o vapor d’água como os hidrocarbonetos mais leves são devolvidos à torre atmosférica, em geral um prato acima do prato de retirada [1].
+    </p>
+
+    <p>
+      Além dos produtos da destilação, as correntes de refluxo circulante, que, em geral, são duas ou três, são também removidas lateralmente na torre, normalmente da mesma panela de retirada do produto lateral, e, depois de aquecer o petróleo e outras correntes da unidade, retornam mais frias, normalmente dois pratos acima dessa panela [1].
+    </p>
+
+    <p>
+      Os vapores de hidrocarbonetos mais leves e o vapor d’água injetado no fundo da torre, bem como nas retificadoras laterais, saem pelo topo da torre, sendo que o vapor d’água é praticamente todo condensado enquanto os vapores de hidrocarbonetos são apenas parcialmente condensados nos condensadores de topo [1].
+    </p>
+
+    <h3 class="section-title" style="font-size: 22px;">5.4 Refluxo de topo</h3>
+
+    <p>
+      O refluxo de topo, ou refluxo externo de topo, é aquela corrente líquida produzida pela condensação de parte dos vapores de topo, que retorna fria à torre no primeiro prato, onde será parcialmente revaporizada, saindo de novo pelo topo. Ao mesmo tempo, o refluxo de topo resfria os vapores ascendentes, causando a condensação de compostos mais pesados e, com isso, gerando uma corrente líquida que desce para o prato inferior, constituindo a corrente de refluxo interno que será responsável pelo fracionamento da torre. Normalmente a vazão do refluxo interno, ou de líquido, tende a cair à medida que ele desce na seção de absorção da torre [1].
+    </p>
+
+    <h3 class="section-title" style="font-size: 22px;">5.5 Refluxo circulante</h3>
+
+    <p>
+      O refluxo circulante difere do refluxo de topo e do refluxo interno pelo fato de não sofrer vaporização à medida que desce na região onde é introduzido. Ele é retirado da torre como líquido saturado (no ponto de bolha) a alta temperatura e retorna ao sistema após ter sido resfriado pelo petróleo na bateria de preaquecimento, sendo essa economia de energia a sua principal vantagem. Além disso, reduz a vazão do refluxo de topo e, portanto, a vazão de vapores que sobem pela torre, levando a um projeto com menor diâmetro de torre e com menores cargas térmicas dos condensadores de topo [1].
+    </p>
+
+    <p>
+      Porém, esse refluxo circulante também traz algumas desvantagens:
+    </p>
+    <ul style="margin-left:20px; line-height:1.6;">
+        <li>Aumenta o número de pratos na torre, pois a sua introdução implica ter uma região para se conseguir a troca de calor interna, que levará o refluxo da condição de sub-resfriado à de líquido saturado, no prato de retirada;</li>
+        <li>Piora o grau de fracionamento, na região acima do prato em que é introduzido, pela diminuição da vazão do refluxo de topo e, consequentemente, do refluxo interno que desce até o prato onde o refluxo circulante retorna à torre.</li>
+    </ul>
+</section>
+
+<hr class="section-separator">
+
+<section id="atmsem">
+    <h2 class="section-title">6. Torre Atmosférica sem Pré-Fracionamento</h2>
+
+    <h3 class="section-title" style="font-size: 22px; margin-top: 25px;">6.1 Entrada e aquecimento do petróleo na torre</h3>
+
+    <p>
+        O fracionamento atmosférico começa com o tratamento térmico do petróleo, uma etapa crucial para preparar a carga para a separação na torre. O processo tem início com o petróleo pré-aquecido — ou seja, o petróleo que já passou pelo dessalgador e pela rede de trocadores de calor, onde sua temperatura foi elevada na segunda bateria de trocadores de calor — sendo encaminhado ao Forno Atmosférico.
+    </p>
+
+    <p>
+        O Forno Atmosférico é o equipamento responsável por fornecer a carga térmica final necessária. Nele, o petróleo é aquecido a temperaturas tipicamente em torno de 340°C a 370°C. Este aquecimento é rigorosamente controlado, pois a temperatura máxima do petróleo na saída do forno não deve ultrapassar 380°C. O motivo para este limite é crítico: acima de 380°C, a taxa de craqueamento térmico aumenta consideravelmente, o que leva à formação de coque e pode causar sérios danos ao equipamento e à unidade.
+    </p>
+
+    <p>
+        Após sair do forno, o petróleo, agora parcialmente vaporizado, é introduzido na base da Torre Atmosférica. A base da torre é conhecida como a Zona de Flash, onde a maior parte dos hidrocarbonetos leves vaporiza instantaneamente. Para otimizar a vaporização dos componentes mais pesados e mitigar a decomposição térmica do resíduo na base, Vapor d'água (V.A.) é injetado no fundo da torre, o que reduz as pressões parciais dos hidrocarbonetos e auxilia o fracionamento.
+    </p>
+
+    <h3 class="section-title" style="font-size: 22px;">6.2 Fracionamento principal e produtos de topo</h3>
+
+    <p>
+        Após o petróleo ser aquecido no forno e entrar na Zona de Flash na base da torre, os vapores sobem através dos pratos da coluna de destilação. O processo de fracionamento principal ocorre à medida que a temperatura diminui progressivamente de baixo para cima.
+    </p>
+
+    <p>
+        O processo se inicia com a Condensação de Topo: os vapores (majoritariamente gás e nafta leve) são retirados do topo da torre, resfriados por trocadores de calor que utilizam água (ou outra corrente de resfriamento, como ilustrado no diagrama) e, em seguida, enviados ao vaso de acúmulo, também conhecido como tambor de topo.
+    </p>
+
+    <p>
+        Dentro do vaso de acúmulo, a mistura é separada em três fases:
+    </p>
+    <ol style="margin-left:20px; line-height:1.6;">
+        <li>Gás Combustível: A fase gasosa, composta pelos hidrocarbonetos mais leves, é retirada sob controle de pressão. Essa corrente é enviada para o sistema de gás combustível da refinaria.</li>
+        <li>Água Ácida: A água condensada, que carrega contaminantes ácidos (como cloretos e sulfeto de hidrogênio) devido à sua origem, é separada. Essa água contaminada é então enviada para tratamento na URAA (Unidade de Retificação de Águas Ácidas).</li>
+        <li>Nafta Leve e GLP: A fase líquida condensada, que engloba a nafta leve e o GLP (Gás Liquefeito de Petróleo), é coletada. Uma parte dessa corrente é bombeada de volta ao topo da torre como refluxo de topo (trocando calor com água) para controlar a temperatura de topo e as especificações de fracionamento. A porção restante é retirada como nafta leve e GLP produto e é tipicamente encaminhada para a Torre Desbutanizadora para ser estabilizada (conforme explicado no tópico anterior).</li>
+    </ol>
+    <p>
+        A correta separação e retirada desses produtos no topo, além do controle de pH da água ácida para mitigação da corrosão, são essenciais para a qualidade dos produtos leves e para a integridade dos equipamentos.
+    </p>
+    
+    <h3 class="section-title" style="font-size: 22px;">6.3 Cortes laterais e retificação</h3>
+
+    <p>
+        O processo de fracionamento da Torre Atmosférica continua nas seções intermediárias, onde os produtos líquidos com faixas de ebulição médias são retirados lateralmente, conhecidos como cortes laterais. Cada corrente líquida retirada, exceto a de topo, é um produto intermediário que deve passar por um tratamento adicional antes de ser considerada um produto final, sendo submetida a uma coluna de retificação (ou stripping).
+    </p>
+    
+    <h3 class="section-title" style="font-size: 22px;">6.4 As colunas de retificação (Stripping)</h3>
+
+    <p>
+        O objetivo principal da retificação é aumentar a pureza do corte lateral, garantindo que ele atenda às especificações de Ponto Inicial de Ebulição (PIE). Embora o fracionamento na torre principal seja eficiente, algum componente mais leve (com PIE mais baixo) pode acidentalmente condensar-se junto com a fração mais pesada que está sendo retirada.
+    </p>
+
+    <p>
+        Para corrigir isso, cada coluna lateral recebe o produto líquido e injeta Vapor d'água (V.A.) na base. O vapor d'água serve como um agente de arraste, removendo esses componentes mais leves por vaporização. Esses componentes leves vaporizados retornam à torre principal, enquanto a fração líquida retificada (o produto desejado) é extraída do fundo da coluna lateral.
+    </p>
+
+    <h3 class="section-title" style="font-size: 22px;">6.5 Equipamentos envolvidos no tratamento dos cortes laterais</h3>
+
+    <p>
+        O diagrama da Figura 2 mostra que cada corte lateral segue um fluxo semelhante, envolvendo três etapas principais após a retirada da torre principal:
+    </p>
+    <ol style="margin-left:20px; line-height:1.6;">
+        <li>Coluna de Retificação (Stripper): Recebe o líquido e o Vapor d'água (V.A.) para remover as frações leves contaminantes.</li>
+        <li>Troca Térmica (Pré-aquecimento do Petróleo Cru): Após a retificação, o produto é bombeado e passa por trocadores de calor que realizam a troca térmica. A primeira troca é feita com o Petróleo Cru (identificado como Cru no diagrama), onde o produto quente cede calor para pré-aquecer a carga de alimentação da refinaria (componente crucial da bateria de pré-aquecimento).</li>
+        <li>Resfriamento Final: Em seguida, o produto passa por outro trocador de calor (troca com Água de resfriamento) para ser resfriado a uma temperatura segura antes de ser enviado para armazenamento ou processamento subsequente.</li>
+    </ol>
+    
+    <h3 class="section-title" style="font-size: 22px;">6.6 Produtos retirados lateralmente</h3>
+
+    <p>
+        Na Figura 2, os cortes laterais são retirados em ordem decrescente de ponto de ebulição, começando pelos mais leves na parte superior:
+    </p>
+    <ul style="margin-left:20px; line-height:1.6;">
+        <li>Nafta Pesada: É o primeiro corte líquido lateral;</li>
+        <li>Querosene: Retirado abaixo da Nafta Pesada;</li>
+        <li>Gasóleo Atmosférico Leve: Retirado abaixo do Querosene;</li>
+        <li>Gasóleo Atmosférico Pesado: É o último corte lateral líquido retirado antes da base da torre.</li>
+    </ul>
+    <p>
+        Desta forma, os cortes laterais são retirados em faixas específicas, purificados nos *strippers* e têm seu calor aproveitado antes de serem considerados produtos finais para armazenamento ou *blending* (mistura). O calor que eles fornecem ao Petróleo Cru é vital para a eficiência energética de todo o processo de destilação.
+    </p>
+
+    <h3 class="section-title" style="font-size: 22px;">6.7 Produto de fundo</h3>
+
+    <p>
+        O produto mais pesado que não vaporiza na torre atmosférica é retirado pelo fundo. Esta é a fração mais pesada e com maior ponto de ebulição, que é retirada da base da torre. Este resíduo é, em seguida, encaminhado para a Torre a Vácuo para posterior processamento.
+    </p>
+
+    <div class="figure-container">
+        <p style="text-align:center; font-weight:bold; margin-bottom: 5px;">Figura 2 – Fracionamento atmosférico em unidades sem pré-fracionamento.</p>
+        
+        <img class="figure" src="figuras/figura2.png" 
+             onclick="openModal('figuras/figura2.png')" 
+             alt="Diagrama do Fracionamento atmosférico sem pré-fracionamento." />
+        
+        <p style="text-align:center; font-size: 11pt; margin-top: -10px;">
+          Fonte: (BRASIL; ARAÚJO; SOUSA, 2014).
+        </p>
+    </div>
+</section>
+
+
+<hr class="section-separator">
+
+<section id="atmcom">
+    <h2 class="section-title">7. Torre Atmosférica com Pré-Fracionamento</h2>
+
+    <h3 class="section-title" style="font-size: 22px; margin-top: 25px;">7.1 Torre de Pré-Fracionamento</h3>
+
+    <p>
+        A Torre de Pré-fracionamento recebe o Petróleo pré-aquecido. Sua função é realizar um fracionamento inicial para retirar os componentes mais leves e gasosos, que poderiam sobrecarregar o condensador de topo da Torre Atmosférica.
+    </p>
+
+    <ul style="margin-left:20px; line-height:1.6;">
+        <li>Entrada de Carga: O Petróleo pré-aquecido é introduzido na torre.</li>
+        <li>Refervedor e Vapor d'água: Um Forno refervedor aquece uma porção do produto de fundo para fornecer a carga térmica necessária ao processo, promovendo a vaporização dos componentes leves. Vapor d'água (V.A.) também pode ser injetado na base para auxiliar o fracionamento.</li>
+        <li>Produto de Fundo: O produto mais pesado, chamado de Petróleo pré-fracionado, é retirado do fundo da torre. Este produto passa pelo Forno Atmosférico para atingir a temperatura de fracionamento final e, em seguida, é enviado para a Torre Atmosférica.</li>
+        <li>Produto de Topo e Refluxo: Os vapores (nafta leve e gases) saem do topo e são condensados com água de resfriamento. O líquido condensado vai para um vaso de acúmulo (tambor de topo).
+            <ul style="margin-left:20px; line-height:1.4;">
+                <li>Nafta leve instabilizada: A maior parte do líquido condensado é retirada como produto. Essa nafta é instabilizada (contém GLP) e deve ser enviada para a Torre Desbutanizadora (não mostrada no diagrama completo) para ser estabilizada.</li>
+                <li>Refluxo de Topo: Uma porção do condensado é bombeada de volta à torre como refluxo de topo para controlar a temperatura de topo e as especificações de fracionamento.</li>
+                <li>Gás Combustível e Água Ácida: O gás efluente e a água condensada (água ácida) são separados e retirados do vaso de topo.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h3 class="section-title" style="font-size: 22px;">7.2 Torre atmosférica</h3>
+
+    <p>
+        A Torre Atmosférica recebe o Petróleo pré-fracionado (já aquecido no Forno Atmosférico) e finaliza o fracionamento.
+    </p>
+    <ul style="margin-left:20px; line-height:1.6;">
+        <li>Forno Atmosférico: O Petróleo pré-fracionado é aquecido no forno e injetado na Zona de Flash da Torre Atmosférica.</li>
+        <li>Vapor d'água: Vapor d'água é injetado na base da torre para auxiliar a vaporização e proteger o resíduo da decomposição térmica.</li>
+        <li>Resíduo Atmosférico: O produto mais pesado que não vaporiza é retirado do fundo da torre. Este Resíduo Atmosférico é enviado para a Torre a Vácuo para processamento subsequente.</li>
+    </ul>
+
+    <h3 class="section-title" style="font-size: 22px;">7.2.1 Cortes laterais</h3>
+
+    <p>
+        O fracionamento principal ocorre nos pratos da torre, onde as frações condensam em faixas específicas de temperatura. Os cortes laterais são retirados em diversos pontos e submetidos à purificação:
+    </p>
+    <ul style="margin-left:20px; line-height:1.6;">
+        <li>Nafta Pesada: Retirada lateralmente. É enviada para uma Coluna de Retificação (Stripper), onde é injetado Vapor d'água (V.A.) para remover componentes leves. Após o stripping, a Nafta Pesada quente troca calor com o Cru (pré-aquecendo-o) e é resfriada com Água antes de sair como produto final.</li>
+        <li>Querosene: Retirado abaixo da Nafta Pesada. Segue o mesmo tratamento da Nafta Pesada: Stripper (V.A.), troca térmica com Cru e resfriamento com Água.</li>
+        <li>Gasóleo Atmosférico Leve e Gasóleo Atmosférico Pesado: Outros cortes laterais são retirados em pontos mais baixos e, embora não detalhados individualmente na Figura 3, eles também seguem o processo de Retificação (Stripping) (V.A.) e Troca Térmica (Cru e Água).</li>
+    </ul>
+
+    <h3 class="section-title" style="font-size: 22px;">7.2.2 Refluxo circulante</h3>
+
+    <p>
+        A Torre Atmosférica utiliza refluxos circulantes para controlar o balanço de calor e o fracionamento. Essas correntes retiradas lateralmente são resfriadas em trocadores de calor (trocando calor com o Cru) e devolvidas à torre em um prato mais alto. Eles controlam a temperatura e o fluxo de líquido dentro da torre, garantindo que o fracionamento seja preciso.
+    </p>
+
+    <h3 class="section-title" style="font-size: 22px;">7.2.3 Produtos de topo</h3>
+
+    <ul style="margin-left:20px; line-height:1.6;">
+        <li>Refluxo de Topo: Semelhante à Torre de Pré-fracionamento, os vapores que saem do topo são condensados. Uma porção é retornada como refluxo de topo.</li>
+        <li>Gás Combustível, Água Ácida e Nafta Pesada (Top-Up): Os gases e a água ácida são separados no vaso de topo. A Nafta Pesada é o produto líquido principal (além do refluxo) retirado no topo desta torre.</li>
+    </ul>
+
+    <div class="figure-container">
+        <p style="text-align:center; font-weight:bold; margin-bottom: 5px;">Figura 3 – Fracionamento atmosférico em unidades com pré-fracionamento</p>
+        
+        <img class="figure" src="figuras/figura3.png" 
+             onclick="openModal('figuras/figura3.png')" 
+             alt="Diagrama do Fracionamento atmosférico com pré-fracionamento." />
+        
+        <p style="text-align:center; font-size: 11pt; margin-top: -10px;">
+          Fonte: (BRASIL; ARAÚJO; SOUSA, 2014).
+        </p>
+    </div>
+</section>
+
+<hr class="section-separator">
+
+<section id="pratos">
+    <h2 class="section-title">8. Pratos e Bocais</h2>
+
+    <video controls style="max-width:700px; width:100%; border-radius:12px; margin:15px 0;">
+      <source src="videos/pratos.mp4" type="video/mp4">
+      Seu navegador não suporta a tag de vídeo.
+    </video>
+
+    <p>
+      As torres de destilação possuem internamente dispositivos responsáveis por promover o contato íntimo entre fases líquida e vapor, permitindo que o equilíbrio vapor–líquido ocorra de forma eficiente. Esses dispositivos podem ser pratos ou recheios, mas, no caso do processo de destilação do petróleo, o uso de pratos é o mais comum devido à ampla faixa de vazões e propriedades variáveis dos hidrocarbonetos presentes.
+    </p>
+
+    <p>
+      Os pratos são dispostos ao longo da coluna e dividem internamente a torre em estágios de contato. Cada prato permite que o líquido escoe pela superfície, enquanto o vapor passa por aberturas especialmente projetadas chamadas bocais ou campânulas. É nesses pontos que ocorre a transferência de massa entre as fases, promovendo o fracionamento.
+    </p>
+
+    <p>
+      Existem diferentes tipos de pratos amplamente utilizados nas torres de destilação:
+    </p>
+
+    <ul style="margin-left:20px; line-height:1.6;">
+      <li>Pratos perfurados;</li>
+      <li>Pratos com válvulas;</li>
+      <li>Pratos tipo “sieve plate” (tela perfurada);</li>
+      <li>Pratos de campânulas (bubble-cap trays).</li>
+    </ul>
+
+    <p>
+      Cada tipo possui características operacionais específicas, sendo escolhidos de acordo com critérios como variação de carga, eficiência desejada, perda de carga e sensibilidade às impurezas presentes na corrente.
+    </p>
+
+    <p>
+      Pratos perfurados possuem furos distribuídos uniformemente, pelos quais o vapor ascende e se mistura à fase líquida. São amplamente utilizados devido à sua simplicidade construtiva e boa eficiência.
+    </p>
+
+    <p>
+      Pratos com válvulas apresentam pequenas válvulas móveis que se ajustam conforme a vazão de vapor, aumentando a flexibilidade operacional e reduzindo o risco de arraste de líquido.
+    </p>
+
+    <p>
+      Pratos tipo bubble-cap utilizam campânulas que direcionam o vapor através de ranhuras, promovendo contato mais intenso com o líquido. Embora eficientes, sua manutenção é mais complexa e possuem maior custo.
+    </p>
+
+    <p>
+      A eficiência global da torre depende da combinação entre o número de pratos, o tipo de prato utilizado, as vazões de vapor e líquido, e o controle adequado das variáveis de processo, como temperatura e pressão em cada estágio.
+    </p>
+
+    <p>
+      Bocais e internas bem dimensionados permitem alcançar melhor separação, menor consumo de energia e maior rendimento nas frações obtidas no processo de destilação.
+    </p>
+
+</section>
+
+<hr class="section-separator">
+
+<section id="vazio">
+    <h2 class="section-title">9. Destilação à Vácuo para Combustíveis</h2>
+
+    <video controls style="max-width:700px; width:100%; border-radius:12px; margin:15px 0;">
+      <source src="videos/torreavacuo.mp4" type="video/mp4">
+      Seu navegador não suporta a tag de vídeo.
+    </video>
+
+    <p>
+      O processo na torre a vácuo se inicia com o Resíduo Atmosférico (RAT), que é o produto de fundo da torre atmosférica. Este resíduo é bombeado para o(s) forno(s) de carga da torre a vácuo, onde é aquecido até a temperatura necessária para que se consiga a vaporização dos gasóleos de vácuo contidos na carga, sob a condição de pressão reduzida da torre. Para evitar a possibilidade de coqueamento, é comum a injeção de vapor d’água nos tubos do forno, conhecida como “vapor de aceleração”.
+    </p>
+
+    <p>
+      A mistura líquido-vapor aquecida entra na coluna através de um bocal tangencial para facilitar a separação mecânica entre as fases, que podem atingir velocidades muito elevadas. A torre a vácuo é geralmente dividida em seções distintas: a Seção de Fracionamento (próxima à base), a Seção de Gasóleo Residual (GOR), a Seção de Troca Térmica de GOP (Gasóleo Pesado de Vácuo) e a Seção de Troca Térmica de GOL (Gasóleo Leve de Vácuo).
+    </p>
+
+    <h3 class="section-title" style="font-size: 22px; margin-top: 25px;">9.1 Zona de separação e base da torre</h3>
+
+    <p>
+      Os vapores ascendentes são lavados com GOP quente (refluxo externo de GOP) através de bicos borrifadores para remover gotículas do Resíduo de Vácuo (RV) arrastadas.
+    </p>
+
+    <p>
+      O líquido na bota da coluna constitui o Resíduo de Vácuo (RV). O RV é retirado (sai) da torre e seu calor é imediatamente aproveitado.
+    </p>
+
+    <ol style="margin-left:20px; line-height:1.6;">
+        <li>Troca com Cru (Recuperação de Calor): O RV quente (produto que sai da torre) é bombeado para um trocador de calor que realiza "troca com Cru". O termo "troca com Cru" indica que o RV está transferindo seu calor para o Petróleo Cru que está entrando na refinaria (corrente de alimentação fria), o que é essencial para a eficiência energética do processo.</li>
+        <li>Resfriamento Final e Destino: Após a troca com Cru, o RV passa por um trocador com Água para resfriamento adicional. O RV principal é então enviado para armazenamento ou processamento.</li>
+        <li>Quench (Resfriamento de Contato): Uma vazão controlada do RV, depois de ser resfriada (geralmente após a troca com Cru), retorna à base da torre por contato direto (quench). Este ciclo previne o craqueamento térmico e a formação de coque, garantindo um tempo de residência muito curto para o RV.</li>
+    </ol>
+
+    <h3 class="section-title" style="font-size: 22px;">9.2 Seção de Gasóleo Residual (GOR)</h3>
+
+    <p>
+      A Seção de Fracionamento é a área que fica entre as retiradas do Gasóleo Pesado de Vácuo (GOP) e do Resíduo de Vácuo (RV). É aqui que realmente se busca um fracionamento preciso entre esses cortes, sendo comum o uso de leitos recheados em vez de pratos para garantir baixa perda de carga e melhor eficiência.
+    </p>
+
+    <p>
+      O produto retirado dessa seção é o Gasóleo Residual (GOR), que consiste em uma mistura de componentes do RV e do GOP. A retirada do GOR é feita para manter a qualidade do GOP compatível com o processamento em unidades subsequentes, como a UFCC ou HCC. A panela de retirada do GOR é projetada para ter um baixo tempo de residência, a fim de evitar a formação de coque devido às elevadas temperaturas da região.
+    </p>
+
+    <p>
+      O GOR retirado da panela não tem uso direto como produto. Ele é bombeado, passa por um trocador de calor (troca com Água) para resfriamento e pode ser encaminhado para o fundo da torre (se misturando ao RV) ou bombeado diretamente para tanque de óleo combustível.
+    </p>
+
+    <div class="figure-container">
+        <p style="text-align:center; font-weight:bold; margin-bottom: 5px;">Figura 4 – Destilação à vácuo para combustíveis</p>
+        
+        <img class="figure" src="figuras/figura4.png" 
+             onclick="openModal('figuras/figura4.png')" 
+             alt="Diagrama do processo de destilação à vácuo para combustíveis." />
+        
+        <p style="text-align:center; font-size: 11pt; margin-top: -10px;">
+          Fonte: (BRASIL; ARAÚJO; SOUSA, 2014).
+        </p>
+    </div>
+</section>
+
+<hr class="section-separator">
+
+<section id="variaveis">
+    <h2 class="section-title">10. Variáveis de Processo</h2>
+
+    <video controls style="max-width:700px; width:100%; border-radius:12px; margin:15px 0;">
+      <source src="videos/variaveisprocesso.mp4" type="video/mp4">
+      Seu navegador não suporta a tag de vídeo.
+    </video>
+
+    <p>
+      As variáveis de processo são cruciais para a operação e o controle da qualidade do fracionamento nas torres de destilação, sendo as mais importantes a temperatura e a pressão em que se faz a retirada de um produto. Essas condições definem o Ponto Final de Ebulição (PFE) da corrente produzida e o Ponto Inicial de Ebulição (PIE) da corrente logo abaixo. A alteração na razão de refluxo de topo também é vital, pois modifica a razão líquido/vapor (L/V) interna, afetando a qualidade do fracionamento. A qualidade do fracionamento é avaliada pelo gap (ideal) ou overlap (indesejável) entre as curvas de destilação ASTM de cortes sucessivos [1].
+    </p>
+
+    <h3 class="section-title" style="font-size: 22px; margin-top: 25px;">10.1 Variáveis na unidade de destilação atmosférica</h3>
+
+    <p>
+      Na coluna atmosférica, as variáveis controladas são a temperatura de topo, a pressão, as vazões de retiradas laterais, as vazões de vapores de retificação e as vazões e temperaturas dos refluxos circulantes [1].
+    </p>
+
+    <h4 style="font-size: 18px; margin-top: 15px;">10.1.1 Temperatura do topo</h4>
+
+    <p>
+      A temperatura de topo é a única temperatura controlada diretamente e é ajustada manipulando-se a vazão do refluxo de topo. Um aumento na temperatura de topo reduz a vazão de refluxo, permitindo que hidrocarbonetos mais pesados se incorporem ao produto de topo, o que aumenta o PFE desse produto e, consequentemente, aumenta o PIE do produto lateral imediatamente inferior. Uma redução tem o efeito inverso [1].
+    </p>
+
+    <h4 style="font-size: 18px; margin-top: 15px;">10.1.2 Pressão</h4>
+
+    <p>
+      A pressão na torre é normalmente mantida constante para estabilidade. No entanto, uma redução na pressão aumenta a volatilidade relativa, elevando a porcentagem vaporizada na zona de carga e resultando em todos os produtos da torre ficando mais pesados (PFE mais alto). Quanto menor a pressão, maior o rendimento em correntes destiladas e melhor o fracionamento [1].
+    </p>
+
+    <h4 style="font-size: 18px; margin-top: 15px;">10.1.3 Vazão de retiradas laterais</h4>
+
+    <p>
+      O ajuste da faixa de ebulição é feito pela manipulação da vazão de retiradas laterais. Quando se deseja aumentar o PFE de um corte lateral, aumenta-se sua vazão de retirada. Isso provoca uma redução no refluxo interno que desce daquele prato, elevando a temperatura do prato. Como consequência, o produto lateral retirado abaixo também terá seu PIE aumentado. Para manter o balanço de massa, um aumento na retirada de um produto deve ser compensado pela redução na retirada do produto lateral inferior [1].
+    </p>
+
+    <h4 style="font-size: 18px; margin-top: 15px;">10.1.4 Vazão de vapor d’água na torre</h4>
+
+    <p>
+      O vapor d'água injetado no fundo da torre e nas retificadoras laterais (strippers) provoca a redução da pressão parcial dos hidrocarbonetos, aumentando a vaporização dos compostos leves e modificando o ponto de fulgor e o PIE dos produtos. Vazões muito altas podem sobrecarregar os condensadores de topo e causar arraste de líquido, de modo que esse ajuste é usado como um "ajuste fino" [1].
+    </p>
+
+    <h4 style="font-size: 18px; margin-top: 15px;">10.1.5 Vazões e temperaturas dos refluxos circulantes</h4>
+
+    <p>
+      Os refluxos circulantes removem carga térmica ao longo da torre e aumentam a recuperação de energia. Um aumento da vazão ou redução da temperatura de retorno de um refluxo circulante aumenta a condensação, mas piora o fracionamento na região acima do seu retorno porque reduz a vazão do refluxo de topo. Abaixo da região de retorno, o fracionamento é restaurado [1].
+    </p>
+
+    <h3 class="section-title" style="font-size: 22px;">10.2 Variáveis na torre de destilação à vácuo</h3>
+
+    <p>
+      O objetivo principal da torre a vácuo é minimizar a produção de RV e maximizar o rendimento de gasóleos de vácuo (GOL e GOP).
+    </p>
+
+    <h4 style="font-size: 18px; margin-top: 15px;">10.2.1 Temperatura</h4>
+
+    <p>
+      O controle é feito na temperatura de saída do forno, buscando-se valores elevados (até 420°C a 425°C) para aumentar a produção de gasóleos. No entanto, temperaturas muito altas aumentam o risco de craqueamento e coqueamento. A temperatura da panela de GOR e a temperatura de GOP são indicadores do arraste de RV e da recuperação de calor. A temperatura de topo é controlada indiretamente pela circulação de GOL para evitar que hidrocarbonetos leves sobrecarreguem o sistema de vácuo [1].
+    </p>
+
+    <h4 style="font-size: 18px; margin-top: 15px;">10.2.2 Pressão</h4>
+
+    <p>
+      A pressão de operação deve ser a menor possível para reduzir a carga térmica e beneficiar o fracionamento. Contudo, pressões muito baixas aumentam o risco de arraste de gotículas pesadas. A pressão na zona de separação depende do tipo de vácuo (seco ou úmido), da pressão estabelecida nos ejetores e da perda de carga na torre. Obstruções por coque nos internos ou no eliminador de neblina podem aumentar a perda de carga [1].
+    </p>
+
+    <h4 style="font-size: 18px; margin-top: 15px;">10.2.3 Vazão de refluxo de GOP</h4>
+
+    <p>
+      O refluxo interno de GOP (GOP quente injetado na seção de fracionamento) tem o objetivo de remover compostos pesados e metais que sobem com os vapores. A vazão deve ser a mínima compatível com a máxima temperatura admissível da panela de GOR, a fim de maximizar a produção de GOP [1].
+    </p>
+
+    <h4 style="font-size: 18px; margin-top: 15px;">10.2.4 Vazão de refluxo circulante de GOL</h4>
+
+    <p>
+      É mantida para condensar os vapores de GOL, o que é crucial para reduzir a carga de hidrocarbonetos succionados pelo sistema de vácuo. Esse controle é feito monitorando-se a temperatura de topo da torre [1].
+    </p>
+
+    <h3 class="section-title" style="font-size: 22px;">10.3 Variáveis na torre desbutanizadora</h3>
+
+    <ul style="margin-left:20px; line-height:1.6;">
+        <li>Temperatura de Topo / Refluxo: Controla o teor de componentes pesados no GLP. Maiores vazões de refluxo de topo aumentam a razão L/V (líquido/vapor) na seção de absorção, melhorando o fracionamento do GLP.</li>
+        <li>Carga Térmica do Refervedor: Aumenta a razão V/L (vapor/líquido) na seção de esgotamento, melhorando o fracionamento e reduzindo a PVR da nafta.</li>
+        <li>Pressão: Um aumento piora o fracionamento e torna os produtos mais leves, mas o abaixamento da pressão é limitado pela condensação do GLP.</li>
+        <li>Temperatura da Carga: Elevar a temperatura da carga melhora o fracionamento na seção de absorção (aumento de L/V) e piora na seção de esgotamento (diminuição de V/L).</li>
+        <li>Prato de Introdução da Carga: A entrada inferior aumenta a seção de absorção (melhor para maximizar GLP), e a entrada superior aumenta a seção de esgotamento (melhor para maximizar nafta).</li>
+    </ul>
+
+</section>
+
+<hr class="section-separator">
+
+<section id="referencias">
+    <h2 class="section-title">11. Referências</h2>
+    
+    <ol class="references-list" style="line-height: 1.8; margin-top: 20px;">
+        <li>
+            BRASIL, Nilo Indio do; ARAÚJO, Maria Adelina Santos; SOUSA, Elisabeth Cristina Molina de (Org.). Processamento de petróleo e gás: petróleo e seus derivados, processamento primário, processos de refino, petroquímica, meio ambiente. 2. ed. Rio de Janeiro: LTC, 2014.
+        </li>
+        <li>
+            LUCHESE, Cláudia Leites. Avaliação do desempenho de um novo produto químico no processo de dessalgação do petróleo. 2010.
+        </li>
+        <li>
+            VADINAL, Rodolfo Balthazar. FACULDADE DE ENGENHARIA QUÍMICA. 2011. Tese de Doutorado. UNIVERSIDADE ESTADUAL DE CAMPINAS.
+        </li>
+    </ol>
+
+</section>
+
+
+
+  </main>
+
+</div>
+
+
+<!-- ============================ -->
+<!--   BLOCO 13 — JOGO PARTE A    -->
+<!-- ============================ -->
+
+<style>
+/* ===== TEMA DO JOGO — AZUL PETRÓLEO + NEON ===== */
+
+#gameArea, #menuArea, #victoryArea, #rankingArea {
+  display: none;
+  padding: 40px;
+  background: #0d1b1e;
+  min-height: 100vh;
+  color: #e8f1f2;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ====== TÍTULOS ====== */
+.game-title {
+  font-size: 42px;
+  color: #33eaff;
+  text-shadow: 0 0 10px #33eaff;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* ====== BOTÕES ====== */
+.btn-game {
+  background: #124559;
+  border: 2px solid #33eaff;
+  padding: 14px 28px;
+  border-radius: 12px;
+  color: #e8f1f2;
+  font-size: 18px;
+  cursor: pointer;
+  width: 260px;
+  transition: 0.3s;
+  margin: 12px auto;
+  display: block;
+}
+
+.btn-game:hover {
+  background: #1b2f38;
+  transform: scale(1.03);
+  box-shadow: 0 0 12px #33eaff;
+}
+
+/* ====== CAIXA DO JOGO ====== */
+.game-box {
+  background: #124559;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 0 15px #33eaff;
+  max-width: 900px;
+  margin: auto;
+}
+
+/* PERGUNTA */
+.game-question {
+  font-size: 22px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* ALTERNATIVAS */
+.option-btn {
+  background: #0e2a33;
+  border: 2px solid #33eaff;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  width: 100%;
+  margin: 8px 0;
+  transition: 0.3s;
+  color: #e8f1f2;
+}
+
+.option-btn:hover {
+  background: #133541;
+  box-shadow: 0 0 10px #33eaff;
+}
+
+/* PONTUAÇÃO */
+.score-box {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  font-size: 20px;
+  color: #9be8ff;
+}
+
+/* ===== TELA DE VITÓRIA ===== */
+
+#victoryArea {
+  text-align: center;
+}
+
+.victory-animation {
+  font-size: 48px;
+  color: #33eaff;
+  text-shadow: 0 0 15px #33eaff, 0 0 30px #0ff;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #33eaff; }
+  to { text-shadow: 0 0 30px #33eaff, 0 0 40px #0ff; }
+}
+
+.confetti {
+  position: fixed;
+  top: -10px;
+  width: 10px;
+  height: 14px;
+  background: #33eaff;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(120vh) rotate(360deg); }
+}
+
+/* RANKING */
+#rankingList {
+  max-width: 500px;
+  margin: 30px auto;
+  background: #124559;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px #33eaff;
+}
+
+.rank-item {
+  padding: 10px;
+  border-bottom: 1px solid #33eaff;
+  font-size: 18px;
+}
+
+/* VOLTAR */
+.back-btn {
+  margin-top: 25px;
+}
+
+/* ====== CRONÔMETRO ====== */
+#timerDisplay {
+  font-size: 30px;
+  color: #9be8ff; /* Cor Neon */
+  text-align: center;
+  margin-bottom: 15px;
+  display: none; /* Escondido por padrão */
+  font-weight: bold;
+}
+
+/* ====== JUSTIFICATIVA DE ERRO ====== */
+#justificativaArea {
+  background: #0e2a33;
+  padding: 15px;
+  border-radius: 10px;
+  border: 2px solid #ff3333;
+  color: #e8f1f2;
+  font-size: 16px;
+  margin-top: 20px;
+  display: none;
+}
+
+/* MUDEI AQUI*/
+/* ====== INDICADOR DE VEZ (SETA) ====== */
+.score-box {
+  position: relative; /* Para posicionar a seta em relação a esta caixa */
+}
+
+#turnIndicator {
+  position: absolute;
+  top: 100%; /* Posiciona abaixo da linha do placar */
+  height: 0;
+  width: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #33eaff; /* Cor Neon da seta */
+  transition: left 0.3s ease;
+}
+
+</style>
+
+<!-- ========== ÁREA DO MENU ========= -->
+<div id="menuArea">
+  <h1 class="game-title">Quiz da Destilação Fracionada</h1>
+
+  <button class="btn-game" onclick="startGame(1)">1 Jogador</button>
+  <button class="btn-game" onclick="startGame(2)">2 Jogadores</button>
+  <button class="btn-game" onclick="openRanking()">Ranking</button>
+  <button class="btn-game" onclick="returnToSite()">Voltar ao Site</button>
+</div>
+
+<!-- ========== ÁREA DO JOGO ========= -->
+<div id="gameArea">
+    <h1 class="game-title">Respondendo...</h1>
+
+    <div id="timerDisplay">30s</div> 
+
+<div class="score-box">
+    <span id="score1">Jogador 1: 0</span>
+    <span id="score2" style="display:none;">Jogador 2: 0</span>
+    
+    <div id="turnIndicator"></div>
+</div>
+
+    <div class="game-box">
+        <p class="game-question" id="gameQuestion">Carregando pergunta...</p>
+        <div id="optionsArea"></div>
+        
+        <div id="justificativaArea" style="display:none;"></div>
+    </div>
+
+    <button class="btn-game back-btn" onclick="backToMenu()">Desistir</button>
+</div>
+
+<!-- ========== ÁREA DE VITÓRIA ========= -->
+<div id="victoryArea">
+  <h1 class="victory-animation" id="winnerText"></h1>
+  <h2 style="color:#e8f1f2; margin-top:20px;">Pontuação final: <span id="finalScore"></span></h2>
+
+  <button class="btn-game" onclick="saveRanking()">Salvar no Ranking</button>
+  <button class="btn-game back-btn" onclick="backToMenu()">Voltar ao Menu</button>
+</div>
+
+<!-- ========== ÁREA DO RANKING ========= -->
+<div id="rankingArea">
+  <h1 class="game-title">Ranking</h1>
+
+  <div id="rankingList"></div>
+
+  <button class="btn-game back-btn" onclick="backToMenu()">Voltar ao Menu</button>
+</div>
+
+<script>
+// =============================================
+//      BLOCO 13 — PARTE B (PERGUNTAS)
+//      30 Questões com Justificativas
+// =============================================
+
+// Banco de perguntas: cada pergunta tem:
+// enunciado, alternativas, correta, dificuldade (5, 10, 15)
+const questions = [
+// PERGUNTAS INICIAIS (Apenas dificuldade e justificativas ajustadas)
+{
+    dificuldade: 5,
+    pergunta: "Qual é o principal objetivo da destilação fracionada do petróleo?",
+    alternativas: {
+        A: "Separar o petróleo em frações com diferentes densidades.",
+        B: "Separar o petróleo em frações com diferentes pontos de ebulição.",
+        C: "Remover completamente compostos sulfurados.",
+        D: "Transformar o petróleo em GLP."
+    },
+    correta: "B",
+    justificativas: {
+        A: "Embora densidade varie entre as frações, o processo é baseado na diferença dos pontos de ebulição.",
+        B: "Correta — a separação do petróleo cru ocorre devido aos diferentes pontos de ebulição (volatilidades) dos seus componentes.",
+        C: "Remoção de enxofre é feita em unidades de hidrotratamento, não na destilação primária.",
+        D: "GLP é apenas uma das frações produzidas, não o foco principal da coluna."
+    }
+},
+{
+    dificuldade: 5,
+    pergunta: "O que ocorre no topo da torre de destilação atmosférica?",
+    alternativas: {
+        A: "Retirada de frações pesadas.",
+        B: "Retirada das frações mais leves (gases e nafta leve).",
+        C: "Alimentação da carga fresca (petróleo cru).",
+        D: "Aquecimento final do petróleo bruto."
+    },
+    correta: "B",
+    justificativas: {
+        A: "Frações pesadas (resíduo atmosférico) permanecem no fundo da torre.",
+        B: "Correta — as frações mais leves têm menor ponto de ebulição e sobem até o topo da coluna.",
+        C: "A alimentação do petróleo aquecido ocorre na seção intermediária (zona de flash).",
+        D: "Aquecimento é feito no forno atmosférico antes de o petróleo entrar na torre."
+    }
+},
+{
+    dificuldade: 10,
+    pergunta: "Qual equipamento antecede *normalmente* a torre atmosférica no refino primário?",
+    alternativas: {
+        A: "Torre de vácuo.",
+        B: "Dessalgadora.",
+        C: "Câmaras de craqueamento.",
+        D: "Compressor centrífugo."
+    },
+    correta: "B",
+    justificativas: {
+        A: "A torre de vácuo utiliza o produto de fundo da atmosférica, vindo *depois* dela.",
+        B: "Correta — a dessalgadora é essencial para remover água e sais antes do aquecimento no forno e entrada na torre.",
+        C: "Craqueamento é um processo secundário que converte frações pesadas, não é uma etapa preliminar.",
+        D: "Compressores são usados em unidades de recuperação de gases, não como equipamento preliminar de destilação."
+    }
+},
+{
+    dificuldade: 5,
+    pergunta: "Qual fração costuma ser retirada em uma corrente lateral (side-stream) no meio da torre atmosférica?",
+    alternativas: {
+        A: "GLP",
+        B: "Nafta leve",
+        C: "Querosene",
+        D: "Resíduo atmosférico"
+    },
+    correta: "C",
+    justificativas: {
+        A: "GLP sai no topo da torre, na fase gasosa.",
+        B: "Nafta é retirada mais acima, geralmente como produto de topo.",
+        C: "Correta — o Querosene é uma das frações intermediárias retiradas lateralmente, abaixo da nafta e acima dos diesels.",
+        D: "Resíduo atmosférico (RAT) é o produto de fundo da torre."
+    }
+},
+{
+    dificuldade: 5,
+    pergunta: "Qual variável operacional é a mais crucial para o controle do equilíbrio vapor-líquido dentro da torre?",
+    alternativas: {
+        A: "Temperatura",
+        B: "Cor do petróleo",
+        C: "Corrosividade do petróleo",
+        D: "Teor de nitrogênio"
+    },
+    correta: "A",
+    justificativas: {
+        A: "Correta — o fracionamento é baseado nos pontos de ebulição; o controle da temperatura (gradiente) ao longo da torre é essencial para a separação.",
+        B: "Cor não é uma variável de processo controlada para o fracionamento.",
+        C: "Corrosão é importante para a integridade, mas não controla o equilíbrio termodinâmico.",
+        D: "Nitrogênio é um contaminante; não é a variável primária para o controle de fracionamento."
+    }
+},
+{
+    dificuldade: 10,
+    pergunta: "Por que a torre de vácuo opera em pressões reduzidas (vácuo)?",
+    alternativas: {
+        A: "Para aumentar a densidade do petróleo.",
+        B: "Para reduzir as temperaturas de ebulição das frações pesadas.",
+        C: "Para obter mais GLP no processo.",
+        D: "Para permitir maior refluxo no topo."
+    },
+    correta: "B",
+    justificativas: {
+        A: "Densidade não é afetada pelo vácuo de forma significativa para o processo de fracionamento.",
+        B: "Correta — a pressão reduzida diminui o ponto de ebulição dos hidrocarbonetos pesados, permitindo que vaporizem em temperaturas mais baixas (cerca de 420°C) e evitando o craqueamento térmico.",
+        C: "GLP é produzido na torre atmosférica (parte leve), não na torre de vácuo.",
+        D: "O vácuo é para proteger os hidrocarbonetos e não para controlar o refluxo."
+    }
+},
+{
+    dificuldade: 10,
+    pergunta: "Qual é a função principal dos pratos internos de uma torre de destilação?",
+    alternativas: {
+        A: "Aumentar a área de contato entre vapor e líquido.",
+        B: "Reduzir a pressão interna.",
+        C: "Armazenar hidrocarbonetos pesados.",
+        D: "Refrigerar a corrente ascendente."
+    },
+    correta: "A",
+    justificativas: {
+        A: "Correta — os pratos (ou recheios) forçam o contato íntimo entre o vapor ascendente e o líquido descendente, o que é necessário para a transferência de massa e separação.",
+        B: "A pressão é controlada pelo sistema de vácuo/gás, não pelos pratos.",
+        C: "Não há armazenamento nos pratos; o líquido flui continuamente.",
+        D: "O resfriamento ocorre principalmente pela condensação e pela injeção de refluxo externo."
+    }
+},
+{
+    dificuldade: 15,
+    pergunta: "O que ocorre se a vazão de alimentação da torre for muito alta em relação ao projeto?",
+    alternativas: {
+        A: "A torre aumenta automaticamente o número de pratos.",
+        B: "A torre pode sofrer inundação (flooding).",
+        C: "As frações leves se tornam mais pesadas.",
+        D: "A pressão interna cai a zero."
+    },
+    correta: "B",
+    justificativas: {
+        A: "O número de pratos é um elemento físico fixo da torre.",
+        B: "Correta — o excesso de líquido ou vapor pode impedir o fluxo normal e causar acúmulo de líquido, levando à inundação e queda na eficiência de separação.",
+        C: "A composição das frações não se inverte dessa forma, apenas se contamina.",
+        D: "A pressão não cai a zero, mas o diferencial de pressão aumenta significativamente."
+    }
+},
+{
+    dificuldade: 10,
+    pergunta: "Qual é a principal desvantagem de operar a torre atmosférica com a carga do forno a temperaturas *muito* altas (acima de 380°C?",
+    alternativas: {
+        A: "Aumento do teor de oxigênio.",
+        B: "Craqueamento térmico indesejado e formação de coque.",
+        C: "Formação de gelo no topo.",
+        D: "Solidificação da carga."
+    },
+    correta: "B",
+    justificativas: {
+        A: "Oxigênio é evitado no processo; altas temperaturas promovem reações de decomposição.",
+        B: "Correta — a alta temperatura (acima de 380°C) provoca a quebra indesejada das moléculas pesadas, gerando coque e contaminando frações.",
+        C: "Não há formação de gelo; as temperaturas são muito elevadas.",
+        D: "A carga está a centenas de graus Celsius, longe da solidificação."
+    }
+},
+{
+    dificuldade: 5,
+    pergunta: "Qual fração obtida na torre atmosférica normalmente alimenta a torre de vácuo?",
+    alternativas: {
+        A: "GLP",
+        B: "Gasolina",
+        C: "Querosene",
+        D: "Resíduo atmosférico"
+    },
+    correta: "D",
+    justificativas: {
+        A: "GLP sai no topo da torre, na fase gasosa.",
+        B: "Gasolina (Nafta) sai mais acima, na fase líquida condensada.",
+        C: "Querosene é uma corrente lateral (side-stream).",
+        D: "Correta — o produto de fundo da torre atmosférica (RAT) é a carga para a destilação a vácuo, onde serão separados cortes ainda mais pesados."
+    }
+},
+{
+    dificuldade: 15,
+    pergunta: "Qual efeito ocorre quando há má distribuição de líquido nos pratos da torre?",
+    alternativas: {
+        A: "Aumento da eficiência global.",
+        B: "Formação de zonas mortas e queda de desempenho.",
+        C: "Aumento da temperatura no topo.",
+        D: "Geração de mais GLP."
+    },
+    correta: "B",
+    justificativas: {
+        A: "Má distribuição, por definição, reduz a área de contato útil, diminuindo a eficiência de separação.",
+        B: "Correta — a má distribuição resulta em regiões do prato sem contato adequado vapor/líquido, o que reduz a eficiência e o desempenho.",
+        C: "Má distribuição não é o fator de controle da temperatura de topo.",
+        D: "A produção de GLP é determinada pela composição da carga e pela temperatura de topo."
+    }
+},
+{
+    dificuldade: 10,
+    pergunta: "Por que o refluxo é essencial para a eficiência da separação por destilação?",
+    alternativas: {
+        A: "Ele resfria o fundo da torre.",
+        B: "Aumenta o contato entre vapor e líquido, melhorando a separação.",
+        C: "Aumenta a pressão interna.",
+        D: "Impede a formação de GLP."
+    },
+    correta: "B",
+    justificativas: {
+        A: "Refluxo atua no topo, condensando vapores; o resfriamento do fundo é feito pelo refervedor ou correntes de retirada.",
+        B: "Correta — o refluxo líquido desce pela torre e interage com o vapor ascendente, garantindo o equilíbrio vapor-líquido em cada prato, o que é a base da separação.",
+        C: "Pressão é controlada pelo sistema de gás/vácuo, não pela vazão de refluxo.",
+        D: "Refluxo otimiza a pureza, mas não impede a formação de GLP (que é um produto da separação)."
+    }
+},
+{
+    dificuldade: 15,
+    pergunta: "Qual problema ocorre quando há arraste (entrainment) de gotículas líquidas para o topo da torre?",
+    alternativas: {
+        A: "As frações ficam mais puras.",
+        B: "O topo recebe frações mais pesadas, fora de especificação.",
+        C: "O fundo resfria completamente.",
+        D: "A pressão cai abruptamente."
+    },
+    correta: "B",
+    justificativas: {
+        A: "O contrário ocorre: o arraste contamina as frações leves de topo com frações pesadas, reduzindo a pureza.",
+        B: "Correta — gotículas carregam componentes pesados, contaminando a nafta e o GLP (produtos de topo) e tirando-os de especificação.",
+        C: "O arraste não tem impacto significativo na temperatura do fundo.",
+        D: "O arraste está relacionado à velocidade excessiva do vapor; a pressão não é diretamente afetada dessa forma."
+    }
+},
+{
+    dificuldade: 15,
+    pergunta: "O que ocorre quando há acúmulo excessivo de líquido nos pratos da torre?",
+    alternativas: {
+        A: "Aumento de eficiência.",
+        B: "Funcionamento normal.",
+        C: "Inundação (flooding) ou entupimento.",
+        D: "Resfriamento do fundo."
+    },
+    correta: "C",
+    justificativas: {
+        A: "O acúmulo excessivo interrompe o fluxo de vapor, o que reduz drasticamente a eficiência.",
+        B: "Acúmulo é um problema operacional; o funcionamento normal exige um nível de líquido controlado.",
+        C: "Correta — o excesso de líquido nos pratos é conhecido como inundação, o que pode causar desligamento da torre (shutdown) ou entupimento.",
+        D: "O resfriamento do fundo não é uma consequência direta do acúmulo de líquido nos pratos superiores."
+    }
+},
+{
+    dificuldade: 15,
+    pergunta: "O que acontece quando há injeção de vapor d'água em um *stripper* lateral?",
+    alternativas: {
+        A: "Aumenta a pressão parcial dos hidrocarbonetos.",
+        B: "Reduz a pressão parcial, facilitando a vaporização dos leves.",
+        C: "Aumenta o ponto de fusão.",
+        D: "Desliga o refluxo."
+    },
+    correta: "B",
+    justificativas: {
+        A: "O vapor d'água (inerte) reduz a pressão parcial dos hidrocarbonetos na mistura gasosa, conforme a Lei de Dalton.",
+        B: "Correta — a redução da pressão parcial faz com que os componentes leves (por exemplo, nafta no diesel) vaporizem mais facilmente, facilitando o 'esgotamento' e melhorando a especificação do produto.",
+        C: "Não altera o ponto de fusão.",
+        D: "Não interfere no refluxo de topo da torre principal."
+    }
+},
+
+// ===================================
+// NOVO CONJUNTO DE PERGUNTAS (16-30)
+// ===================================
+// PERGUNTA 16 (Original 1)
+{
+    dificuldade: 10,
+    pergunta: "Qual é o objetivo primordial do processo de dessalgação do petróleo em uma refinaria, conforme descrito no documento?",
+    alternativas: {
+        A: "Reduzir a pressão de vapor do petróleo cru para evitar sobrecarga nas bombas.",
+        B: "Aumentar a viscosidade do petróleo para facilitar o bombeamento e o aquecimento.",
+        C: "Remover impurezas como sais, água e sólidos em suspensão para prevenir danos e operação ineficiente na unidade de destilação.",
+        D: "Estabilizar a nafta leve, removendo os butanos e propanos antes da torre atmosférica."
+    },
+    correta: "C",
+    justificativas: {
+        A: "A dessalgação foca na remoção de impurezas e não tem como objetivo principal o controle da pressão de vapor do cru.",
+        B: "O aquecimento prévio visa reduzir a viscosidade, mas o processo de dessalgação não tem esse efeito ou objetivo direto.",
+        C: "Correta — A principal função da dessalgadora é a remoção desses contaminantes inorgânicos (sais, água e sólidos) que causam corrosão, incrustações e danos ao equipamento.",
+        D: "A estabilização da nafta leve é a função da Torre Desbutanizadora, não da Dessalgadora."
+    }
+},
+// PERGUNTA 17 (Original 2)
+{
+    dificuldade: 15,
+    pergunta: "Na dessalgação, qual componente do petróleo é crucial para determinar a estabilidade das emulsões de água em óleo?",
+    alternativas: {
+        A: "Parafinas",
+        B: "Asfaltenos",
+        C: "Nafta Leve",
+        D: "Gás Liquefeito de Petróleo (GLP)"
+    },
+    correta: "B",
+    justificativas: {
+        A: "As parafinas são hidrocarbonetos leves a médios, mas não são o principal agente estabilizador de emulsões.",
+        B: "Correta — O teor de asfaltenos é citado como crucial; eles interagem com resinas para formar agregados que estabilizam a interface água-óleo.",
+        C: "A nafta leve é um produto, não um agente emulsificante primário do petróleo cru.",
+        D: "O GLP é composto por hidrocarbonetos muito leves e não tem papel na estabilização da emulsão."
+    }
+},
+// PERGUNTA 18 (Original 3)
+{
+    dificuldade: 10,
+    pergunta: "A dessalgação requer a injeção de água de diluição. De onde é comumente proveniente essa água, conforme o texto?",
+    alternativas: {
+        A: "Do mar, devido à sua alta concentração de sais para reverter a emulsão.",
+        B: "Da torre de destilação atmosférica, após o condensador de topo.",
+        C: "Da Unidade de Retificação de Águas Ácidas (URAA), após ser preaquecida.",
+        D: "Do Resíduo de Vácuo (RV), após resfriamento."
+    },
+    correta: "C",
+    justificativas: {
+        A: "A água de diluição deve ser limpa para auxiliar na remoção dos sais, não é água do mar.",
+        B: "A água do topo da torre atmosférica é ácida e contaminada; não é a fonte primária para diluição.",
+        C: "Correta — A água de diluição utilizada é normalmente proveniente da URAA, pois é uma fonte tratada e pode ser preaquecida para otimizar o processo.",
+        D: "O Resíduo de Vácuo é uma corrente de óleo pesado, não uma fonte de água de diluição."
+    }
+},
+// PERGUNTA 19 (Original 4)
+{
+    dificuldade: 15,
+    pergunta: "Qual é o principal risco de uma temperatura excessiva (acima de 150°C) durante a dessalgação?",
+    alternativas: {
+        A: "Craqueamento térmico do petróleo cru.",
+        B: "Alta viscosidade da emulsão, dificultando a separação.",
+        C: "Aumento da condutividade, causando aterramento e falha do campo elétrico.",
+        D: "Decomposição dos asfaltenos."
+    },
+    correta: "C",
+    justificativas: {
+        A: "O craqueamento térmico ocorre em temperaturas muito mais altas (acima de 380°C).",
+        B: "O aquecimento reduz a viscosidade, o que facilita a separação.",
+        C: "Correta — Temperaturas excessivas aumentam a condutividade da fase aquosa, causando aterramento e falha no campo elétrico, que é o mecanismo de separação.",
+        D: "Embora a decomposição seja um risco, a falha do campo elétrico é a preocupação operacional imediata."
+    }
+},
+// PERGUNTA 20 (Original 5)
+{
+    dificuldade: 10,
+    pergunta: "Qual é o produto mais importante para o aquecimento do petróleo dessalgado (cru) na segunda bateria de trocadores de calor?",
+    alternativas: {
+        A: "Nafta Pesada",
+        B: "Resíduo Atmosférico (RAT)",
+        C: "O gasóleo pesado de vácuo e o resíduo de vácuo.",
+        D: "Querosene"
+    },
+    correta: "C",
+    justificativas: {
+        A: "A Nafta Pesada é um corte leve e não possui uma carga térmica tão alta quanto os produtos mais pesados.",
+        B: "O RAT é o produto de fundo da Atmosférica, mas o texto especifica Gasóleo Pesado de Vácuo e Resíduo de Vácuo como maiores contribuintes na segunda bateria.",
+        C: "Correta — O gasóleo pesado de vácuo (GOP) e o resíduo de vácuo (RV) são os produtos mais quentes e, portanto, os maiores contribuintes para a recuperação térmica na segunda bateria de trocadores.",
+        D: "O Querosene é um produto leve e não é o maior contribuinte de carga térmica para o pré-aquecimento do petróleo cru."
+    }
+},
+// PERGUNTA 21 (Original 6)
+{
+    dificuldade: 10,
+    pergunta: "Qual é a principal função da Torre de Pré-Fracionamento quando está presente na unidade de destilação?",
+    alternativas: {
+        A: "Estabilizar a nafta leve, removendo GLP e butano.",
+        B: "Gerar o Resíduo de Vácuo (RV) para ser enviado ao forno.",
+        C: "Realizar um fracionamento inicial para retirar os componentes mais leves e gasosos antes da Torre Atmosférica.",
+        D: "Aumentar a pressão do petróleo pré-aquecido para forçar a vaporização."
+    },
+    correta: "C",
+    justificativas: {
+        A: "Esta é a função da Torre Desbutanizadora, que trata a nafta leve *após* a Pré-Fracionamento/Atmosférica.",
+        B: "O RV é o produto de fundo da Torre a Vácuo.",
+        C: "Correta — A torre de pré-fracionamento realiza um fracionamento inicial para aliviar a carga no forno e no condensador de topo da Torre Atmosférica, removendo leves e gases.",
+        D: "A vaporização é promovida pelo calor, e não pelo aumento da pressão; a pressão no pré-fracionamento é menor que no forno."
+    }
+},
+// PERGUNTA 22 (Original 7)
+{
+    dificuldade: 10,
+    pergunta: "Qual é o produto de fundo da Torre de Pré-Fracionamento e para onde ele é subsequentemente enviado?",
+    alternativas: {
+        A: "Nafta Leve, enviada para o vaso de acúmulo de topo.",
+        B: "Petróleo pré-fracionado, enviado ao Forno Atmosférico e, em seguida, à coluna de destilação atmosférica.",
+        C: "Resíduo Atmosférico (RAT), enviado à Torre a Vácuo.",
+        D: "Gás Liquefeito de Petróleo (GLP), enviado ao sistema de recuperação de gases."
+    },
+    correta: "B",
+    justificativas: {
+        A: "A Nafta Leve é um produto de topo da pré-fracionadora.",
+        B: "Correta — O produto de fundo da pré-fracionadora é o petróleo pré-fracionado, que é o principal material para o forno e a Torre Atmosférica.",
+        C: "O RAT é o produto de fundo da Torre Atmosférica.",
+        D: "O GLP é um produto de topo, juntamente com a nafta leve e gases leves."
+    }
+},
+// PERGUNTA 23 (Original 8)
+{
+    dificuldade: 15,
+    pergunta: "Na Torre de Pré-Fracionamento, qual é o objetivo do refluxo de topo (uma parte dos hidrocarbonetos condensados que retorna à torre)?",
+    alternativas: {
+        A: "Promover a neutralização da água ácida no vaso de acúmulo.",
+        B: "Gerar a corrente de Refluxo Circulante para recuperação de calor.",
+        C: "Acertar o Ponto Final de Ebulição (PFE) da nafta leve.",
+        D: "Fornecer a carga térmica necessária para a vaporização do fundo."
+    },
+    correta: "C",
+    justificativas: {
+        A: "O refluxo de topo é líquido de hidrocarboneto e não é usado para neutralização; a neutralização é feita com aminas/amônia.",
+        B: "O refluxo circulante é retirado lateralmente, não do topo, e tem como objetivo a recuperação de calor.",
+        C: "Correta — A vazão do refluxo de topo é ajustada para controlar a temperatura de topo, o que define a volatilidade e, consequentemente, o Ponto Final de Ebulição (PFE) da nafta leve.",
+        D: "A carga térmica é fornecida por um forno refervedor ou vapor d'água no fundo da torre."
+    }
+},
+// PERGUNTA 24 (Original 9)
+{
+    dificuldade: 15,
+    pergunta: "Qual é a temperatura máxima que o petróleo na saída do Forno Atmosférico não deve ultrapassar e por quê?",
+    alternativas: {
+        A: "340°C, para evitar a decomposição de asfaltenos e resinas.",
+        B: "420°C, pois essa é a temperatura limite da Torre a Vácuo.",
+        C: "380°C, pois acima desse valor a taxa de craqueamento térmico aumenta, levando à formação de coque e danos.",
+        D: "150°C, para garantir que a maior parte do petróleo permaneça líquida."
+    },
+    correta: "C",
+    justificativas: {
+        A: "340°C a 370°C é a faixa de operação normal, não o limite máximo de segurança.",
+        B: "420°C a 425°C é o limite da Torre a Vácuo, onde a pressão reduzida permite temperaturas mais altas; o limite da Atmosférica é menor.",
+        C: "Correta — O limite de 380°C é crucial para prevenir o craqueamento térmico excessivo dos componentes pesados e a formação de coque nos tubos do forno e na base da torre.",
+        D: "150°C é a faixa de temperatura da dessalgadora, não a do forno atmosférico."
+    }
+},
+// PERGUNTA 25 (Original 10)
+{
+    dificuldade: 10,
+    pergunta: "Qual é o principal objetivo da Torre Desbutanizadora no esquema de refino?",
+    alternativas: {
+        A: "Remover o Resíduo Atmosférico (RAT) para a Torre a Vácuo.",
+        B: "Ajustar o Ponto Final de Ebulição (PFE) da Nafta Pesada.",
+        C: "Garantir que a nafta leve seja 'estabilizada', removendo os componentes leves (butano e propano) que causariam problemas de pressão de vapor.",
+        D: "Fracionar os Gasóleos de Vácuo Leve (GOL) e Pesado (GOP)."
+    },
+    correta: "C",
+    justificativas: {
+        A: "A Torre Desbutanizadora opera com nafta, e não com o RAT.",
+        B: "A Desbutanizadora estabiliza a Nafta Leve, e não a Nafta Pesada.",
+        C: "Correta — A estabilização é a remoção dos componentes muito leves (butano e propano, que compõem o GLP) da nafta leve para controlar sua Pressão de Vapor Reid (PVR), evitando problemas de segurança e transporte.",
+        D: "O fracionamento dos gasóleos de vácuo ocorre na Torre a Vácuo."
+    }
+},
+// PERGUNTA 26 (Original 11)
+{
+    dificuldade: 15,
+    pergunta: "Qual componente fornece a energia térmica (fluido quente) para o refervedor da Torre Desbutanizadora?",
+    alternativas: {
+        A: "O Gasóleo Pesado de Vácuo (GOP).",
+        B: "O calor gerado na condensação do produto de topo (GLP).",
+        C: "Uma corrente de refluxo circulante da torre de destilação atmosférica.",
+        D: "Vapor d'água de alta pressão injetado na base."
+    },
+    correta: "C",
+    justificativas: {
+        A: "O GOP é usado para aquecer o petróleo cru (segunda bateria), não a Desbutanizadora.",
+        B: "O calor é fornecido por um fluido externo, não pelo GLP condensado.",
+        C: "Correta — A energia térmica é geralmente fornecida por um refervedor que utiliza uma corrente de refluxo circulante (side-stream) da torre de destilação atmosférica como fluido quente, otimizando a recuperação de calor.",
+        D: "O vapor d'água é usado como agente de arraste (stripping), e não como a fonte primária de energia do refervedor."
+    }
+},
+// PERGUNTA 27 (Original 12)
+{
+    dificuldade: 15,
+    pergunta: "Qual é o principal objetivo do 'sobrevaporizado' na seção de flash da Torre Atmosférica?",
+    alternativas: {
+        A: "Garantir que a temperatura de topo seja alta o suficiente para fracionar a Nafta Leve.",
+        B: "Constituir o refluxo líquido interno para reter gotículas de líquido arrastadas e condensar vapores pesados escuros.",
+        C: "Aumentar a vazão do Resíduo Atmosférico (RAT) para a Torre a Vácuo.",
+        D: "Resfriar o petróleo cru antes que ele entre no forno atmosférico."
+    },
+    correta: "B",
+    justificativas: {
+        A: "O sobrevaporizado afeta a parte inferior da torre (abaixo do flash zone), não o topo diretamente.",
+        B: "Correta — O excesso de vaporização se condensa, criando um refluxo interno para lavar a seção de vaporização, evitando o escurecimento do Gasóleo Atmosférico Pesado (DP) e retendo gotas arrastadas de Resíduo Atmosférico (RAT).",
+        C: "O objetivo é o fracionamento e a qualidade do produto, e não o aumento da vazão do RAT.",
+        D: "O petróleo cru é pré-aquecido pelos refluxos circulantes e produtos quentes."
+    }
+},
+// PERGUNTA 28 (Original 13)
+{
+    dificuldade: 10,
+    pergunta: "A Seção de Esgotamento (Stripping) usa vapor d'água para remover leves do Resíduo Atmosférico (RAT). Qual é o principal risco de segurança da presença desses leves no RAT?",
+    alternativas: {
+        A: "Aumento do Ponto Final de Ebulição (PFE), dificultando o bombeamento do resíduo.",
+        B: "Redução do Ponto de Fulgor, aumentando o risco de incêndios e explosões durante o manuseio e transporte.",
+        C: "Aumento da pressão parcial dos hidrocarbonetos na base da torre.",
+        D: "Diminuição do teor de asfaltenos, comprometendo a qualidade como óleo combustível."
+    },
+    correta: "B",
+    justificativas: {
+        A: "A presença de leves causa a redução, e não o aumento, do Ponto de Ebulição.",
+        B: "Correta — O baixo Ponto de Fulgor (Flash Point) é o principal risco, pois indica maior volatilidade e inflamabilidade do resíduo.",
+        C: "O vapor d'água é injetado justamente para *reduzir* a pressão parcial, e não para aumentá-la.",
+        D: "Os asfaltenos são pesados e não estão relacionados com a presença de componentes leves no resíduo."
+    }
+},
+// PERGUNTA 29 (Original 14)
+{
+    dificuldade: 15,
+    pergunta: "Qual princípio físico permite a remoção de leves do RAT pela injeção de vapor d'água (stripping) na Seção de Esgotamento?",
+    alternativas: {
+        A: "Lei de Boyle-Mariotte.",
+        B: "Lei de Dalton das Pressões Parciais.",
+        C: "Lei de Hess.",
+        D: "Lei de Raoult."
+    },
+    correta: "B",
+    justificativas: {
+        A: "A Lei de Boyle-Mariotte relaciona volume e pressão; não explica a vaporização por arraste.",
+        B: "Correta — A Lei de Dalton (pressões parciais) afirma que a pressão total é a soma das parciais; a injeção do vapor inerte (água) reduz a pressão parcial dos hidrocarbonetos, permitindo que vaporizem a temperaturas mais baixas.",
+        C: "A Lei de Hess é um conceito de termoquímica (entalpia).",
+        D: "A Lei de Raoult trata da pressão de vapor em soluções ideais, mas o princípio de arraste em gases inertes é melhor descrito pela Lei de Dalton."
+    }
+},
+// PERGUNTA 30 (Original 15)
+{
+    dificuldade: 15,
+    pergunta: "O que acontece com os vapores de água e hidrocarbonetos mais leves que saem das Colunas de Retificação (Strippers) laterais?",
+    alternativas: {
+        A: "São enviados para a Torre Desbutanizadora para separação final.",
+        B: "São condensados e enviados para a Unidade de Retificação de Águas Ácidas (URAA).",
+        C: "São devolvidos à Torre Atmosférica, geralmente um prato acima do prato de retirada.",
+        D: "São bombeados para a base da Torre Atmosférica, atuando como vapor de retificação adicional."
+    },
+    correta: "C",
+    justificativas: {
+        A: "O material leve (vapor) é devolvido à Torre Atmosférica, e não à Desbutanizadora.",
+        B: "Eles são devolvidos à Torre Atmosférica; somente a água condensada do topo é enviada para a URAA.",
+        C: "Correta — Os vapores de arraste, juntamente com os leves removidos, retornam à coluna principal para que o fracionamento continue na seção de absorção.",
+        D: "São devolvidos à seção de absorção/enriquecimento da torre (pratos superiores), e não à base."
+    }
+}
+];
+
+// =============================================
+// PRONTO — Parte B finalizada!
+// =============================================
+</script>
+
+<script>
+/* ============================================================
+    BLOCO 13 — PARTE C
+    LÓGICA DO JOGO COMPLETA (30s, Justificativa, Revezamento 2P)
+    ============================================================ */
+
+/* ===============================
+    VARIÁVEIS GLOBAIS DO JOGO
+    =============================== */
+let numJogadores = 1;
+let jogadorAtual = 1;
+let pontos = {1: 0, 2: 0};
+let perguntasRestantes = [];
+let perguntaAtual = null;
+let timer; // Variável para o cronômetro
+let timeLeft = 30;
+let errouVez = false; // Indica que o jogador errou e o outro está respondendo
+
+/* ===============================
+    INICIAR O JOGO
+    =============================== */
+function startGame(jogadores){
+    numJogadores = jogadores;
+    jogadorAtual = 1;
+    pontos = {1:0, 2:0};
+
+    // Reinicia o array de perguntas com as 30
+    // O array 'questions' é o carregado pelo Bloco B
+    perguntasRestantes = [...questions];
+
+    document.getElementById("menuArea").style.display = "none";
+    document.getElementById("gameArea").style.display = "block";
+    
+    // Mostra/esconde placar do J2
+    if(numJogadores === 1){
+        document.getElementById("score2").style.display = "none";
+    } else {
+        document.getElementById("score2").style.display = "block";
+    }
+    
+    // Inicializa o cronômetro
+    const timerDisplay = document.getElementById("timerDisplay");
+    timerDisplay.style.display = "block";
+    timerDisplay.innerText = "30s";
+
+    carregarPergunta();
+}
+
+/* ===============================
+    CRONÔMETRO
+    =============================== */
+function startTimer(){
+    clearInterval(timer); // Limpa qualquer timer anterior
+    timeLeft = 30;
+    const timerDisplay = document.getElementById("timerDisplay");
+    timerDisplay.innerText = timeLeft + "s";
+    
+    timer = setInterval(() => {
+        timeLeft--;
+        timerDisplay.innerText = timeLeft + "s";
+        
+        if (timeLeft <= 5) {
+            timerDisplay.style.color = "#ff3333"; // Vermelho nos últimos 5 segundos
+        } else {
+            timerDisplay.style.color = "#9be8ff"; // Cor normal
+        }
+
+        if (timeLeft <= 0) {
+            clearInterval(timer);
+            // Simula uma resposta errada pelo tempo
+            responder("TIMEOUT"); 
+        }
+    }, 1000);
+}
+
+
+/* ===============================
+    CARREGAR UMA NOVA PERGUNTA
+    =============================== */
+function carregarPergunta(){
+    if(perguntasRestantes.length === 0){
+        finalizarJogo();
+        return;
+    }
+
+    // Reseta flags
+    errouVez = false;
+    document.getElementById("optionsArea").style.pointerEvents = "auto";
+    document.getElementById("justificativaArea").style.display = "none";
+    document.getElementById("timerDisplay").style.color = "#9be8ff";
+
+    const indice = Math.floor(Math.random() * perguntasRestantes.length);
+    perguntaAtual = perguntasRestantes[indice];
+    perguntasRestantes.splice(indice,1);
+
+    document.getElementById("gameQuestion").innerText = perguntaAtual.pergunta;
+
+    const opcoesArea = document.getElementById("optionsArea");
+    opcoesArea.innerHTML = "";
+    
+    // Remove qualquer cor de fundo anterior dos botões
+    document.querySelectorAll(".option-btn").forEach(btn => btn.style.backgroundColor = "#0e2a33");
+
+    // Adiciona as alternativas
+    for(const letra in perguntaAtual.alternativas){
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.setAttribute("data-option", letra);
+        btn.innerText = `${letra}) ${perguntaAtual.alternativas[letra]}`;
+        btn.onclick = () => responder(letra);
+        opcoesArea.appendChild(btn);
+    }
+    
+    // Atualiza o indicador do jogador (apenas para o visual)
+    atualizarPlacar(); 
+    
+    // Inicia o cronômetro
+    startTimer();
+}
+
+/*MUDEI AQUI*/
+/* ===============================
+    RESPONDER UMA PERGUNTA (CORREÇÃO DE TRAVAMENTO FINAL)
+    =============================== */
+function responder(opcao){
+    clearInterval(timer); // Para o cronômetro
+    document.getElementById("optionsArea").style.pointerEvents = "none"; // Desabilita cliques
+
+    let acertou = (opcao === perguntaAtual.correta);
+    const btns = document.querySelectorAll(".option-btn");
+    
+    // Função para marcar o botão
+    const marcarBotao = (letra, cor) => {
+        btns.forEach(btn => {
+            if(btn.getAttribute("data-option") === letra){
+                btn.style.backgroundColor = cor;
+            }
+        });
+    };
+    
+    // --- LÓGICA DO JOGO ---
+
+    if(acertou){
+        // Acerto. O jogo avança.
+        pontos[jogadorAtual] += perguntaAtual.dificuldade;
+        marcarBotao(perguntaAtual.correta, "#12574e"); // Marca verde
+        
+        // Exibe a justificativa breve do acerto
+        let justificativaTexto = `✅ Jogador ${jogadorAtual} acertou! A resposta é **${perguntaAtual.correta}**.<br><br>Justificativa: ${perguntaAtual.justificativas[perguntaAtual.correta]}`;
+        document.getElementById("justificativaArea").innerHTML = justificativaTexto;
+        document.getElementById("justificativaArea").style.display = "block";
+
+        // Se o J2 acertou, a vez passa para o J1 (ou vice-versa) na próxima rodada
+        if (numJogadores === 2) {
+             jogadorAtual = jogadorAtual === 1 ? 2 : 1; 
+        }
+
+        setTimeout(carregarPergunta, 4000); 
+    } 
+    else if (numJogadores === 2 && !errouVez) {
+        // J1 erra. Troca a vez, SEM MOSTRAR A RESPOSTA CORRETA.
+        errouVez = true;
+        
+        // Marca o botão errado do J1 (se não for timeout)
+        if(opcao !== "TIMEOUT") marcarBotao(opcao, "#8a0808"); 
+        
+        // Troca o jogador
+        jogadorAtual = jogadorAtual === 1 ? 2 : 1;
+        
+        // Move a seta imediatamente
+        atualizarPlacar(); 
+        
+        // Exibe feedback
+        document.getElementById("gameQuestion").innerText = `❌ Jogador ${jogadorAtual === 1 ? 2 : 1} errou! Vez do Jogador ${jogadorAtual}.`;
+        
+        // Reinicia o visual para o J2 responder
+        setTimeout(() => {
+            document.getElementById("gameQuestion").innerText = perguntaAtual.pergunta; 
+            document.getElementById("optionsArea").style.pointerEvents = "auto";
+            
+            // Remove a marcação do botão que o J1 errou 
+            if(opcao !== "TIMEOUT") marcarBotao(opcao, "#0e2a33");
+            
+            startTimer(); // Novo tempo para o segundo jogador
+        }, 2000);
+        
+    } else {
+        // J1 erra (em 1P) OU J2 erra (no revezamento) OU deu timeout. Revela a resposta e avança.
+        
+        // 1. Marca o botão que errou (se não for TIMEOUT)
+        if(opcao !== "TIMEOUT") marcarBotao(opcao, "#8a0808");
+        
+        // 2. REVELA A RESPOSTA CORRETA (verde)
+        marcarBotao(perguntaAtual.correta, "#12574e");
+
+        // 3. Monta e exibe a justificativa (erro duplo ou 1P)
+        let justificativaTexto = "";
+        
+        // FALLBACK ROBUSTO: Garante que, se a justificativa específica (ex: A) falhar, ele usa a justificativa correta.
+        const justificativaErro = perguntaAtual.justificativas[opcao] ?? perguntaAtual.justificativas[perguntaAtual.correta];
+        
+        if(opcao === "TIMEOUT"){
+             justificativaTexto = `Tempo esgotado! A alternativa correta é **${perguntaAtual.correta}**.<br><br>Justificativa: ${perguntaAtual.justificativas[perguntaAtual.correta]}`;
+        } else if (errouVez && numJogadores === 2) {
+            // J2 errou, erro duplo.
+            justificativaTexto = `Ambos os jogadores erraram. A alternativa correta é **${perguntaAtual.correta}**.<br><br>Justificativa: ${perguntaAtual.justificativas[perguntaAtual.correta]}`;
+        } else {
+            // J1 errou (modo 1P)
+             justificativaTexto = `❌ Você errou! Justificativa para ${opcao}): ${justificativaErro}<br><br>A alternativa correta é: **${perguntaAtual.correta}**.`;
+        }
+
+        document.getElementById("justificativaArea").innerHTML = justificativaTexto;
+        document.getElementById("justificativaArea").style.display = "block";
+        
+        // 4. Passa a vez para a próxima rodada
+        if (numJogadores === 2) {
+             jogadorAtual = jogadorAtual === 1 ? 2 : 1;
+        }
+
+        setTimeout(carregarPergunta, 4000); 
+    }
+}
+
+
+/* ===============================
+    ATUALIZAR PLACAR
+    =============================== */
+/* ===============================
+    ATUALIZAR PLACAR E INDICAR VEZ
+    =============================== */
+function atualizarPlacar(){
+    document.getElementById("score1").innerText = `JOGADOR 1: ${pontos[1]}`;
+    if(numJogadores === 2){
+        document.getElementById("score2").innerText = `JOGADOR 2: ${pontos[2]}`;
+    }
+    
+    // VARIÁVEIS PARA INDICADOR DE VEZ (SETA)
+    const player1Score = document.getElementById("score1");
+    const player2Score = document.getElementById("score2");
+    const indicator = document.getElementById("turnIndicator");
+    
+    if (numJogadores === 2) {
+        // Lógica de destaque do nome (negrito)
+        if (jogadorAtual === 1) {
+            player1Score.style.fontWeight = "bold";
+            player2Score.style.fontWeight = "normal";
+        } else {
+            player1Score.style.fontWeight = "normal";
+            player2Score.style.fontWeight = "bold";
+        }
+
+        // Lógica de posicionamento da seta (movimento)
+        if (indicator) {
+            let targetElement = (jogadorAtual === 1) ? player1Score : player2Score;
+            
+            // Calcula a posição central do elemento alvo
+            // offsetLeft: distância do elemento em relação ao container pai
+            // offsetWidth: largura do elemento
+            const centerPosition = targetElement.offsetLeft + (targetElement.offsetWidth / 2);
+            
+            // Move a seta para a posição central do jogador, subtraindo 10px (metade da largura da seta)
+            indicator.style.left = `${centerPosition - 10}px`;
+        }
+    } else {
+        // Em 1 Jogador, o indicador não é necessário
+        if (indicator) {
+            indicator.style.left = '-9999px'; // Move para fora da tela
+        }
+    }
+}
+/* ===============================
+    FINALIZAR JOGO
+    =============================== */
+function finalizarJogo(){
+    clearInterval(timer); // Garante que o timer pare
+    document.getElementById("gameArea").style.display = "none";
+    document.getElementById("victoryArea").style.display = "block";
+
+    let vencedor = "";
+
+    if(numJogadores === 1){
+        vencedor = "Sua pontuação foi:";
+    } else {
+        if(pontos[1] > pontos[2]) vencedor = "JOGADOR 1 VENCEU!";
+        else if(pontos[2] > pontos[1]) vencedor = "JOGADOR 2 VENCEU!";
+        else vencedor = "EMPATE!";
+    }
+
+    document.getElementById("winnerText").innerText = vencedor;
+    document.getElementById("finalScore").innerText = 
+        numJogadores === 1 ? pontos[1] : `${pontos[1]} x ${pontos[2]}`;
+
+    soltarConfete();
+}
+
+/* ===============================
+    CONFETES ANIMADOS
+    =============================== */
+function soltarConfete(){
+    for(let i=0;i<60;i++){
+        let c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random()*100 + "vw";
+        c.style.animationDelay = Math.random()*2 + "s";
+        c.style.background = ["#33eaff","#0ff","#66ffff","#c2ffff"][Math.floor(Math.random()*4)];
+        document.body.appendChild(c);
+
+        setTimeout(()=>c.remove(), 4000);
+    }
+}
+
+/* ===============================
+    SALVAR NO RANKING
+    =============================== */
+function saveRanking(){
+    let ranking = JSON.parse(localStorage.getItem("rankingDF")) || [];
+
+    const entrada = {
+        data: new Date().toLocaleString("pt-BR"),
+        jogadores: numJogadores,
+        pontos: {...pontos}
+    };
+
+    ranking.push(entrada);
+    ranking.sort((a,b)=>{
+        const pa = a.jogadores === 1 ? a.pontos[1] : Math.max(a.pontos[1], a.pontos[2]);
+        const pb = b.jogadores === 1 ? b.pontos[1] : Math.max(b.pontos[1], b.pontos[2]);
+        return pb - pa;
+    });
+
+    localStorage.setItem("rankingDF", JSON.stringify(ranking));
+
+    openRanking();
+}
+
+/* ===============================
+    EXIBIR O RANKING
+    =============================== */
+function openRanking(){
+    clearInterval(timer); // Garante que o timer pare
+    document.getElementById("menuArea").style.display = "none";
+    document.getElementById("gameArea").style.display = "none";
+    document.getElementById("victoryArea").style.display = "none";
+    document.getElementById("rankingArea").style.display = "block";
+
+    const ranking = JSON.parse(localStorage.getItem("rankingDF")) || [];
+    const list = document.getElementById("rankingList");
+
+    list.innerHTML = ranking.map(r=>`
+        <div class="rank-item">
+            <strong>${r.data}</strong><br>
+            Jogadores: ${r.jogadores}<br>
+            Pontos: ${r.jogadores===1 ? r.pontos[1] : r.pontos[1]+" x "+r.pontos[2]}
+        </div>
+    `).join("");
+}
+
+/* ===============================
+    VOLTAR PARA O SITE PRINCIPAL
+    =============================== */
+function returnToSite(){
+    clearInterval(timer); // Garante que o timer pare
+    document.getElementById("menuArea").style.display = "none";
+    document.getElementById("rankingArea").style.display = "none";
+    document.getElementById("victoryArea").style.display = "none";
+    document.getElementById("gameArea").style.display = "none";
+    
+    document.querySelector(".container").style.display = "grid";
+}
+
+/* ===============================
+    VOLTAR PARA O MENU DO JOGO
+    =============================== */
+function backToMenu(){
+    clearInterval(timer); // Garante que o timer pare
+    document.getElementById("rankingArea").style.display = "none";
+    document.getElementById("victoryArea").style.display = "none";
+    document.getElementById("gameArea").style.display = "none";
+
+    document.getElementById("menuArea").style.display = "block";
+}
+
+/* ===============================
+    ABRIR TELA DO QUIZ
+    =============================== */
+function openQuiz(){
+    document.querySelector(".container").style.display = "none";
+    document.getElementById("menuArea").style.display = "block";
+}
+
+/* ===============================
+    REINICIAR O JOGO
+    =============================== */
+function restartQuiz(){
+    backToMenu();
+}
+
+</script>
+
+</body>
+</html>
